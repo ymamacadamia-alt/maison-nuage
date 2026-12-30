@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maison Nuage</title>
+<meta name="theme-color" content="#f0d3c6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小房子"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Gabarito;font-weight:400;src:url(gabarito-400.woff2) format('woff2')}@font-face{font-family:Gabarito;font-weight:600;src:url(gabarito-600.woff2) format('woff2')}
+@font-face{font-family:Nuage;src:url(nuage.woff2) format('woff2')}
+:root{--rose:#f6cdc2;--jaune:#e9d65c;--vert:#1f7048;--brun:#43361a;--lait:#fff4e8;--corail:#ee9f90;--ink:#43361a;--champ:#fff9f2;--feuille:#2f8a5f;--rond:28px;--ombre:none}
+[data-look=nacre]{--rose:#f0d3c6;--jaune:#f3dca4;--vert:#4f6b5e;--brun:#4a332b;--lait:#fdf7ec;--corail:#eab09d;--ink:#4a332b;--champ:#f6ead8;--feuille:#7f9f8b;--ombre:inset 0 1px 0 #fff8,0 8px 24px #4a332b1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--rose);color:var(--ink);font:16px/1.45 Gabarito,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:clip}
+body::before,body::after{content:'';position:fixed;inset:0;z-index:-1}body::before{background:linear-gradient(#fdf1e038,#fdf1e038),url(jour.jpg) center/cover}body::after{background:#0b1b20 url(nuit.jpg) center/cover;opacity:var(--nuit,0);transition:opacity 1.2s}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--brun);outline-offset:3px;border-radius:12px}
+.nuit :focus-visible{outline-color:var(--jaune)}
+h2{margin:0;font:400 27px/1 Nuage,cursive;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 small{font:600 14px/1 Gabarito,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{max-width:1640px;margin:auto;padding:18px;display:grid;gap:14px}
+.t{border-radius:var(--rond);box-shadow:var(--ombre);padding:18px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.t.hop{animation:hop .6s}
+@keyframes hop{30%{transform:scale(1.045) rotate(-1deg)}65%{transform:scale(.985)}}
+.lait{background:var(--lait)}.jaune{background:var(--jaune)}.corail{background:var(--corail)}
+.vert{background:var(--vert);color:var(--lait)}.brun{background:var(--brun);color:var(--lait)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-look="nacre">
+<main>
+<style>
+.haut{display:grid;gap:14px;grid-template-columns:264px minmax(0,1fr) 272px;grid-template-rows:auto auto 1fr auto;grid-template-areas:"hi m j" "h m j" "p m j" "p m c"}
+.hi{grid-area:hi;padding:6px 8px 2px}.hi h1{margin:0}#titre{display:block;width:250px;aspect-ratio:520/97;background:var(--vert);-webkit-mask:url(mot-maison.svg) center/contain no-repeat;mask:url(mot-maison.svg) center/contain no-repeat}.nuit #titre{background:var(--lait)}
+.hi p{margin:4px 0 0;font-size:17px}
+.nuit .hi{color:var(--lait)}
+#maison{grid-area:m;position:relative;height:clamp(620px,calc(100vh - 40px),900px);touch-action:pan-y;cursor:grab}
+#maison:active{cursor:grabbing}
+#maison canvas{display:block;border-radius:var(--rond);width:100%!important;height:calc(100% - 66px)!important}
+#bureau{position:absolute;inset:auto 0 0;display:flex;justify-content:center;cursor:auto}#bureau>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;background:var(--lait);color:var(--brun);border-radius:32px;padding:6px 8px 6px 18px}#bureau .p{background:var(--rose);padding:0 14px;display:flex;align-items:center}#bureau .p:hover{background:var(--jaune)}#autreact{width:96px;border-radius:99px}#encours{gap:14px!important;font-size:18px}input[type=time],input[type=date],select{border:0;background:var(--champ);color:var(--brun);border-radius:14px;padding:6px 10px;min-height:44px;font:inherit;font-size:16px}#encours label{font-size:16px}#bureau input[type=time]{background:var(--rose)}
+#chrono{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}#bureau #fini{background:var(--corail);font-size:17px}
+#dit{position:absolute;left:50%;top:6px;transform:translateX(-50%);margin:0;background:var(--lait);color:var(--brun);border-radius:22px;padding:9px 18px;font-size:16px;text-align:center;max-width:92%;transition:opacity .4s;pointer-events:none}
+#maison .bulle-ami{position:absolute;left:0;top:0;margin:0;width:max-content;max-width:min(330px,86%);background:#fffaf0;color:var(--brun);border-radius:20px;padding:10px 16px;font-size:16px;line-height:1.4;opacity:0;transition:opacity .35s;pointer-events:none;box-shadow:0 6px 18px #4a332b26;z-index:2}.bulle-ami::after{content:'';position:absolute;left:calc(50% + var(--q,0px) - 9px);bottom:-9px;border:9px solid transparent;border-top-color:#fffaf0;border-bottom:0}
+#ciel{position:absolute;right:0;bottom:84px;display:flex;flex-direction:column;gap:4px;background:var(--lait);border-radius:99px;padding:4px}
+#ciel button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--brun)}
+#ciel button[aria-pressed=true]{background:var(--jaune)}
+#ciel svg{width:26px;height:26px}
+#suivre{position:absolute;left:0;bottom:84px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--lait);color:var(--brun);font-weight:600}#suivre[aria-pressed=true]{background:var(--jaune)}
+</style>
+<section class="haut">
+<header class="hi"><h1><span id="titre" role="img" aria-label="Maison Nuage"></span></h1><p id="date"></p></header>
+<div id="maison" aria-label="漂在云上的 3D 小房子，可以拖动旋转">
+<p id="dit" aria-live="polite">拖一拖房子，点一点里面的东西</p>
+<div id="ciel" role="group" aria-label="窗外的天气"></div>
+<div id="bureau"><div id="choix"><span>让她去书桌</span><form id="fautre"><input type="text" id="autreact" maxlength="12" aria-label="别的事情" placeholder="别的事…"></form></div><div id="encours" hidden><b id="quoi"></b><span id="chrono" role="timer"></span><label>从 <input type="time" id="depuis" aria-label="开始时间，可以改"> 开始</label><button class="p" id="fini">结束</button></div></div><button id="suivre" aria-pressed="false">跟着她看</button>
+</div>
+<style>
+.humeur{grid-area:h}
+#humeurs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#humeurs button{border-radius:18px;padding:6px 0 7px;font-size:14px;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#humeurs button:hover{transform:translateY(-5px)}
+#humeurs button[aria-pressed=true]{background:var(--jaune);transform:scale(1.08)}
+#humeurs svg{display:block;width:100%;height:36px}
+</style>
+<section class="t lait humeur" id="t-humeur"><h2>humeur <small>今天的云</small></h2><div id="humeurs" role="group" aria-label="心情"></div></section>
+<style>
+.phrase{grid-area:p;justify-content:space-between}
+#fr{font:400 29px/1.25 Nuage,cursive;text-align:left;margin:0}
+#zh{margin:0;font-size:16px}
+.rang{display:flex;gap:8px;flex-wrap:wrap}
+.p{min-height:44px;padding:0 16px;border-radius:99px;font-weight:600;background:var(--lait);color:var(--brun)}
+.p:hover{background:var(--jaune)}
+</style>
+<section class="t vert phrase" id="t-phrase"><h2>la phrase <small>每日一句</small></h2><p id="fr" lang="fr"></p><p id="zh" hidden></p>
+<div class="rang"><button class="p" id="lire">听</button><button class="p" id="trad" aria-expanded="false">中文</button><button class="p" id="autre">换一句</button></div></section>
+<style>
+.jour{grid-area:j}
+#agenda{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#agenda li{background:var(--jaune);border-radius:16px;padding:9px 13px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
+#agenda li:nth-child(3n+2){background:var(--corail)}#agenda li:nth-child(3n){background:var(--rose)}
+#agenda time{font-size:14px;font-variant-numeric:tabular-nums}#agenda b{font-weight:600;overflow-wrap:anywhere}
+#agenda .d{background:none;padding:4px 2px 0;display:block;font-weight:600;font-size:14px}
+#agenda .n{outline:3px solid var(--brun)}
+.vide{margin:0;font-size:15px}
+</style>
+<section class="t lait jour" id="t-jour"><h2>aujourd'hui <small>日历</small></h2><p class="vide" id="agmsg">把 Google 日历接进来，只看不改。</p><button class="p" id="agbtn" style="background:var(--brun);color:var(--lait)">接上日历</button><ul id="agenda"></ul></section>
+<style>
+.coq{grid-area:c;background-color:var(--corail);min-height:210px}
+.coq form,.liens form{display:flex;gap:8px}
+input[type=text],textarea{border:0;background:var(--champ);color:var(--brun);border-radius:16px;padding:11px 14px;font-size:16px;width:100%;min-height:44px}
+input::placeholder,textarea::placeholder{color:#75664a}
+.rond{flex:none;width:44px;height:44px;border-radius:50%;background:var(--brun);color:var(--lait);font-size:24px;line-height:1}
+.brun .rond{background:var(--jaune);color:var(--brun)}
+#perles{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;max-height:190px;overflow:auto}
+#perles li{background:var(--lait);color:var(--brun);border-radius:20px;padding:5px 5px 5px 14px;display:flex;align-items:center;gap:4px;font-size:15px;overflow-wrap:anywhere;animation:hop .5s}
+.x{flex:none;width:32px;height:32px;border-radius:50%;font-size:18px}.x:hover{background:var(--rose)}
+</style>
+<section class="t corail coq" id="t-coq"><h2>la coquille <small>灵感贝壳</small></h2><form id="fperle"><input type="text" id="perle" maxlength="140" aria-label="悄悄告诉贝壳一个念头" placeholder="悄悄告诉贝壳…"><button class="rond" aria-label="放进贝壳">+</button></form><ul id="perles"></ul></section>
+</section>
+<style>
+.temps{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 40px;position:relative}
+.temps h2{grid-column:1/-1}#total{font:400 38px/1.1 Nuage,"PingFang SC","Noto Sans CJK SC",sans-serif;margin:0}
+.temps h3{margin:0;font-size:16px;font-weight:600}
+.ruban{margin-top:14px}#ruban{position:relative;height:38px;border-radius:12px;background:var(--rose);overflow:hidden}#ruban span{position:absolute;top:0;bottom:0;border-radius:4px;box-shadow:0 0 0 2px var(--lait)}
+.heures{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}
+#barres{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#barres li{display:grid;grid-template-columns:3.2em 1fr 7.5em;gap:10px;align-items:center;font-size:15px}#barres i{display:block;height:16px;border-radius:0 4px 4px 0;min-width:3px;transition:width .6s}#barres em{font-style:normal}#barres b{font-weight:600}
+#semaine{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}#semaine>div{display:grid;justify-items:center;gap:4px;font-size:14px}#semaine small{font-size:13px;min-height:18px}#semaine b{font-weight:400}#semaine .auj b{font-weight:600}
+.pile{height:130px;width:100%;max-width:26px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-bottom:2px solid var(--brun)}.pile span{border-radius:0;min-height:2px;transition:height .6s}.pile span:first-child{border-radius:4px 4px 0 0}
+#legende{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:10px}#legende i,.p i,#listeT i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;flex:none}
+#bulle{position:absolute;transform:translate(-50%,-100%);background:var(--brun);color:var(--lait);border-radius:10px;padding:5px 11px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:3}
+#detail{grid-column:1/-1}#detail summary{cursor:pointer;font-weight:600;min-height:32px}#listeT{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:6px 24px;max-height:300px;overflow:auto}#listeT li{display:flex;align-items:center;gap:8px;font-size:15px}#listeT b{flex:1;overflow-wrap:anywhere;font-weight:600}#listeT input{padding:4px 6px}#fajout{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}#fajout input[type=text]{width:130px}
+@media(max-width:760px){.temps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="t lait temps" id="t-temps"><h2>le temps <small>时间去哪了</small></h2>
+<div><h3>今天</h3><p id="total"></p><div class="ruban"><div id="ruban"></div><div class="heures" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 点</span></div></div><ul id="barres"></ul></div>
+<div><h3>最近七天</h3><div id="semaine"></div><div id="legende"></div></div>
+<details id="detail"><summary>补一段，或者改时间</summary><form id="fajout"><select id="aquoi" aria-label="做了什么"></select><input type="text" id="aautre" maxlength="12" placeholder="什么事" aria-label="别的事情" hidden><input type="date" id="ajour" aria-label="哪一天"><input type="time" id="ade" aria-label="从几点"><span>到</span><input type="time" id="aa" aria-label="到几点"><button class="p" style="background:var(--brun);color:var(--lait)">补上</button></form><ul id="listeT"></ul></details><div id="bulle" hidden></div></section>
+<style>
+.coeurs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.coeurs>.t{justify-content:flex-start}
+.puces{display:flex;flex-wrap:wrap;gap:6px}.puces button{min-height:40px;padding:0 14px;border-radius:99px;background:var(--lait);color:var(--brun);font-size:15px;font-weight:600}.puces button[aria-pressed=true]{background:var(--brun);color:var(--lait)}
+.note2{display:flex;flex-wrap:wrap;gap:8px}.note2 input[type=text]{flex:1 1 180px;width:auto}
+.fil{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:216px;overflow:auto}.fil li{display:grid;grid-template-columns:auto 1fr 32px;gap:12px;align-items:center;background:var(--lait);color:var(--brun);border-radius:14px;padding:5px 6px 5px 14px;font-size:15px}.fil time{font-size:14px;font-variant-numeric:tabular-nums}.fil b{font-weight:600;overflow-wrap:anywhere}
+.appel{display:grid;grid-template-columns:236px minmax(0,1fr);gap:18px;align-items:start}.appel>div:last-child{display:grid;gap:12px}
+#tel{position:relative;width:236px;height:232px}#tel>svg{position:absolute;inset:0;width:100%;height:100%}#tel.sonne>svg .comb{animation:tel .12s 8 alternate}@keyframes tel{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-5px)}}#tel .comb{transform-origin:118px 40px}
+#cadran{position:absolute;left:40px;top:70px;width:156px;height:156px;border-radius:50%;transition:transform .7s cubic-bezier(.4,1.4,.5,1)}#cadran button{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--brun);color:var(--lait);font-size:13px;font-weight:600;line-height:1.1;overflow:hidden}#cadran button span{display:block;transition:transform .7s cubic-bezier(.4,1.4,.5,1)}#cadran button[aria-pressed=true]{background:var(--jaune);color:var(--brun)}
+@media(max-width:900px){.coeurs{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.note2 input[type=text]{flex:1 1 100%!important}.note2 input[type=date]{flex:1}.appel{grid-template-columns:minmax(0,1fr)}#tel{margin:auto}}
+</style>
+<section class="coeurs">
+<section class="t corail" id="t-nous"><h2>nous deux <small id="nousdit">和他</small></h2><div class="puces" id="pnous" role="group" aria-label="今天一起做了什么"></div><form class="note2" id="fnous"><input type="text" id="nquoi" maxlength="80" aria-label="和他的一件事" placeholder="和他的一件事…"><input type="date" id="njour" aria-label="哪一天"><button class="rond" aria-label="记下来">+</button></form><ul class="fil" id="lnous"></ul><button class="p" id="aulit" style="align-self:flex-start;margin-top:auto">一起躺一会儿</button></section>
+<section class="t vert" id="t-tel"><h2>allô la famille <small id="teldit">打给家里</small></h2><div class="appel"><div id="tel"><svg viewBox="0 0 236 232" aria-hidden="true"><path d="M52 62Q118 40 184 62L222 198Q226 226 200 226H36Q10 226 14 198Z" fill="#c9533d"/><circle cx="118" cy="148" r="80" fill="#fdf7ec"/><g class="comb"><path d="M34 44Q118 -14 202 44" fill="none" stroke="#a83f2d" stroke-width="24" stroke-linecap="round"/><rect x="8" y="34" width="54" height="34" rx="15" fill="#a83f2d"/><rect x="174" y="34" width="54" height="34" rx="15" fill="#a83f2d"/></g></svg><div id="cadran" role="group" aria-label="拨给谁"></div></div>
+<div><form class="note2" id="ftel"><input type="text" id="tnom" maxlength="6" aria-label="家人的称呼" placeholder="怎么称呼" hidden style="flex:0 1 110px"><input type="text" id="tquoi" maxlength="100" aria-label="为家人做了什么"><input type="date" id="tjour" aria-label="哪一天"><button class="rond" style="background:var(--jaune);color:var(--brun)" aria-label="记下来">+</button></form><ul class="fil" id="ltel"></ul></div></div></section>
+</section>
+<style>
+.livres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px 32px}.livres h2{grid-column:1/-1}
+#flivre{display:grid;gap:8px;align-content:start}#flivre textarea,#lnote{min-height:96px;resize:vertical;line-height:1.5}#flivre .p,#lgarde{background:var(--brun);color:var(--lait)}
+#etagere{list-style:none;margin:0;padding:10px 12px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 3px;min-height:150px;background:repeating-linear-gradient(transparent 0 138px,#8b6148 138px 150px);background-position:0 10px;background-color:var(--champ);border-radius:14px 14px 4px 4px}
+#etagere li{height:138px;margin-bottom:12px;display:flex;align-items:flex-end}#etagere button{width:36px;padding:10px 0;border-radius:3px 3px 0 0;writing-mode:vertical-rl;text-orientation:mixed;font-size:14px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:transform .25s;display:flex;align-items:center;border-block:0;box-shadow:inset 0 9px 0 -6px #fff6,inset 0 -9px 0 -6px #fff6}#etagere button:hover{transform:translateY(-6px)}#etagere button[aria-expanded=true]{transform:translateY(-10px)}
+#fiche{display:grid;gap:8px;margin-top:14px}#fiche h3{margin:0;font-size:19px;overflow-wrap:anywhere}#fiche h3 small{font-weight:400;font-size:15px;margin-left:8px}
+@media(max-width:760px){.livres{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="t lait livres" id="t-livres"><h2>la bibliothèque <small id="nlivres"></small></h2>
+<form id="flivre"><input type="text" id="ltitre" maxlength="60" aria-label="书名" placeholder="读完了哪一本？"><input type="text" id="lauteur" maxlength="40" aria-label="作者" placeholder="作者（可以不写）"><textarea id="lnotes" maxlength="4000" aria-label="读书笔记" placeholder="写下笔记，它就能进书柜"></textarea><button class="p">放进书柜</button></form>
+<div><ul id="etagere"></ul><p class="vide" id="lvide" style="margin-top:10px">书柜还是空的，等你的第一本。</p><div id="fiche" hidden><h3 id="lnom"></h3><textarea id="lnote" maxlength="4000" aria-label="这本书的笔记"></textarea><div class="rang"><button class="p" id="lgarde">存好笔记</button><button class="lien" id="lote">从书柜拿走</button></div></div></div></section>
+<style>
+.bas{display:grid;gap:14px;grid-template-columns:1.1fr 1.05fr 1.1fr 1.15fr 1.2fr}
+#arc svg{overflow:visible}
+[hidden]{display:none!important}
+#pig3d{height:190px;margin:-14px -6px 0;cursor:pointer}#pig3d canvas{display:block}
+#fsomme{display:flex;gap:6px;flex-wrap:wrap}#fsomme label{flex:1 1 84px;position:relative}#fsomme label::before{content:'$';position:absolute;left:14px;top:10px}#fsomme input{padding-left:28px}
+input[type=number]{border:0;background:var(--champ);color:var(--brun);border-radius:16px;padding:10px 12px;font-size:16px;width:100%;min-height:44px;appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
+.lien{text-decoration:underline;min-height:32px;font-size:15px}
+.pied{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-top:auto;min-height:32px}
+#arc{position:relative;height:120px}#arc svg{position:absolute;inset:0;width:100%;height:100%}
+#sommeil{width:100%;height:44px;margin:0;accent-color:var(--jaune);cursor:grab}
+.grand{font:400 34px/1 Nuage,cursive}
+#gestes{flex:1;display:grid;grid-auto-rows:minmax(62px,96px);grid-template-columns:1fr 1fr;gap:8px}
+#gestes button{background:var(--lait);border-radius:18px;min-height:58px;padding:6px;font-weight:600;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#gestes button small{display:block;font:400 18px/1 Nuage,"PingFang SC","Noto Sans CJK SC",sans-serif}#gestes .sel{outline:3px solid var(--brun)}#fmin{display:grid;gap:8px}#fmin>div{display:flex;gap:6px;align-items:center}#fmin input{text-align:center;font-weight:600}
+#health summary{cursor:pointer;min-height:32px;font-weight:600;text-decoration:underline}#health ol{margin:4px 0 10px;padding-left:20px;font-size:15px}#health a{color:var(--jaune)}#ithealth{margin:6px 0 0;font-size:14px}
+#gestes button:active{transform:scale(.9)}#gestes button[aria-pressed=true]{background:var(--vert);color:var(--lait)}
+#ligne{flex:1;resize:none;min-height:128px;background:repeating-linear-gradient(var(--champ) 0 31px,var(--rose) 31px 32px);line-height:32px;padding:0 14px}
+#toile{width:100%;height:150px;display:block}#toile g{cursor:pointer}#toile text{font:600 15px Gabarito,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:var(--lait)}
+@media(max-width:1180px){.haut{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-template-areas:"hi hi" "m m" "h j" "p c"}.bas{grid-template-columns:1fr 1fr}.bas .liens{grid-column:1/-1}.haut .t{align-self:stretch}}
+@media(max-width:640px){main{padding:12px;gap:10px}.haut,.bas{gap:10px}.haut{grid-template-columns:minmax(0,1fr);grid-template-areas:"hi" "m" "h" "j" "p" "c"}#maison{height:auto}#maison canvas{height:min(98vw,430px)!important}#ciel{position:static;flex-direction:row;transform:none;width:max-content;margin:0 auto 8px}#bureau,#suivre{position:static}#suivre{display:block;margin:0 auto 8px}#bureau>div{border-radius:26px;padding:8px}#choix>span{width:100%;text-align:center}.bas .corps{grid-column:1/-1}.corps #gestes{grid-template-columns:repeat(4,1fr)}.t{padding:15px;border-radius:24px}.bas>*{grid-column:1/-1}h2{font-size:24px;flex-wrap:wrap}#titre{width:210px}}
+</style>
+<section class="bas">
+<section class="t jaune" id="t-cochon"><h2>le cochon <small>小金库</small></h2><div id="pig3d" aria-label="陶瓷小猪存钱罐"></div><div class="pied"><span class="grand" id="tirelire"></span><button class="lien" id="annule">撤回</button></div><form id="fsomme"><label><input type="number" id="somme" inputmode="decimal" min="0.01" step="0.01" aria-label="金额" placeholder="20"></label><button class="p" style="background:var(--brun);color:var(--lait)">存进去</button><button type="button" class="p" id="retire">取</button></form></section>
+<section class="t brun" id="t-sommeil"><h2>le sommeil <small>昨晚睡了</small></h2><div id="arc"><svg viewBox="0 0 260 120" aria-hidden="true"><path d="M20 108Q130 -52 240 108" fill="none" stroke="#fff4e8" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><g id="lune"><path d="M8-22A23 23 0 1 0 22 8A19 19 0 0 1 8-22Z" fill="#e9d65c"/><path d="M-13 4q4 5 9 1" fill="none" stroke="#43361a" stroke-width="2.5" stroke-linecap="round"/></g></svg></div><input type="range" id="sommeil" min="0" max="12" step="0.5" value="0" aria-label="睡眠小时"><div class="pied"><span class="grand" id="heures"></span><span id="ditsom"></span></div><details id="health"><summary>自动读 iPhone Health</summary><ol><li>iPhone 装 <a href="https://apps.apple.com/app/id6480587163">Auto Event Maker for health</a></li><li>允许它读睡眠，日历选你的 Google 主日历，标题带“睡眠”</li><li>它把睡眠写进日历后，这里自己会读</li></ol><button class="p" id="ghealth">现在读一次</button><p id="ithealth"></p></details></section>
+<section class="t corail corps" id="t-corps"><h2>le corps <small>动一动，长无花果</small></h2><div id="gestes"></div><form id="fmin" hidden><b><span id="qmin"></span>多少分钟？</b><div><button type="button" class="rond" id="mmoins" aria-label="减少">−</button><input type="number" id="minutes" inputmode="decimal" min="0.5" max="600" step="0.5" aria-label="分钟"><button type="button" class="rond" id="mplus" aria-label="增加">+</button></div><div><button class="p" style="flex:1">记上</button><button type="button" class="lien" id="mzero">清零</button></div></form><div class="pied" id="pcorps"><span id="figues"></span></div></section>
+<section class="t lait j2" id="t-journal"><h2>le journal <small>今天一句话</small></h2><textarea id="ligne" maxlength="600" aria-label="今天的日记" placeholder="写一行就够"></textarea><div class="pied"><span id="garde"></span></div></section>
+<section class="t brun liens" id="t-liens"><h2>les liens <small>惦记的人</small></h2><svg id="toile" viewBox="0 0 300 150"></svg><form id="flien"><input type="text" id="lien" maxlength="14" aria-label="添加一个人" placeholder="写个名字"><button class="rond" aria-label="加到网上">+</button></form></section>
+</section>
+<details id="demenage"><summary>把记录搬到另一台设备</summary><div class="rang"><button class="p" id="emporte">复制全部记录</button><button class="p" id="apporte">搬进来</button></div><textarea id="valise" hidden aria-label="记录内容"></textarea><p id="msgv" role="status"></p></details>
+</main>
+<style>/* on its own the page has no Google Calendar */
+#t-jour,#health,#ithealth{display:none!important}main{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+@media(min-width:1181px){.haut{grid-template-areas:"hi m c" "h m c" "p m c" "p m c"}.coq{align-self:start}#perles{max-height:60vh}}@media(min-width:641px) and (max-width:1180px){.haut{grid-template-areas:"hi hi" "m m" "h c" "p c"}}@media(max-width:640px){.haut{grid-template-areas:"hi" "m" "h" "p" "c"}}
+</style>
+<dialog id="feuille"><button id="ferme" aria-label="关上" autofocus>×</button></dialog>
+<style>
+#feuille{border:0;padding:0;background:none;width:min(560px,calc(100vw - 24px));max-height:min(86dvh,820px);overflow:auto;border-radius:var(--rond);color:var(--ink);box-shadow:0 24px 70px #2b1a1359}#feuille:has(.livres,.temps),#feuille:has(#t-tel){width:min(780px,calc(100vw - 24px))}
+#feuille[open]{animation:monte .35s cubic-bezier(.3,1.5,.5,1)}@keyframes monte{from{transform:translateY(40px) scale(.96);opacity:0}}#feuille::backdrop{background:#3a251d40}
+#feuille>.t{animation:none;box-shadow:none;min-height:0;padding:22px}#feuille h2{padding-right:52px}
+#ferme{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:4;width:44px;height:44px;border-radius:50%;background:#fff8;font-size:24px;line-height:1;color:var(--brun)}#ferme:hover{background:#fff}
+@media(max-width:640px){#feuille{margin:auto auto 0;width:100vw!important;max-width:100vw;border-radius:26px 26px 0 0}#feuille>.t{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+#demenage{background:var(--lait);border-radius:var(--rond);padding:12px 18px}#demenage summary{cursor:pointer;font-weight:600;min-height:32px;line-height:32px}#demenage .p{background:var(--rose)}#demenage .rang{margin:8px 0}#msgv{margin:6px 0;font-size:15px}
+</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.min.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+<script>navigator.storage?.persist?.().catch(() => {}); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
