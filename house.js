@@ -88,10 +88,10 @@ export function createHouse(el, { pick, style, qui }) {
   const murD = mur(C.mur2, [4.1, 4, 1.55]); murD.position.set(0, .2, -R - .2);
   const vitreN = tex('nuit.jpg'), mVitre = new THREE.MeshBasicMaterial({ color: C.ciel }), mEtoiles = new THREE.MeshBasicMaterial({ map: vitreN, transparent: true, opacity: 0 });
   for (const [m, z] of [[mVitre, -R - .14], [mEtoiles, -R - .12]]) { const v = new THREE.Mesh(new THREE.CircleGeometry(1.62, 40), m); v.position.set(4.1, 4.2, z); root.add(v); }
-  // two large figure drawings
-  for (const [f, m, u, y, w, h] of [['danse.jpg', 'G', 4.15, 4.5, 4.1, 2.77], ['portrait.jpg', 'D', -.62, 4.42, 2.15, 2.75]]) {
-    const g = new THREE.Group(); if (m === 'D') g.position.set(u, y, -R + .28); else { g.position.set(-R + .28, y, u); g.rotation.y = Math.PI / 2; } root.add(g);
-    box(w + .28, h + .28, .14, S0.poil('#7a523d', { roughness: .45, clearcoat: .5 }), g, [0, 0, 0], .04); const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), S0.poil('#d8d8d8', { map: tex(f), roughness: 1, clearcoat: 0, envMapIntensity: .1, emissive: '#ffffff', emissiveMap: tex(f), emissiveIntensity: .32 })); p.position.z = .078; p.receiveShadow = true; g.add(p);
+  // on the walls: this year's resolutions, and the quiz board
+  const murs = {}; for (const [n, m, u, y, w, h, W, H] of [['resol', 'G', 4.15, 4.5, 4.1, 2.77, 1230, 830], ['quiz', 'D', -.62, 4.42, 2.15, 2.75, 688, 880]]) {
+    const g = thing(n, m === 'D' ? [u, y, -R + .28] : [-R + .28, y, u], m === 'D' ? 0 : Math.PI / 2), c = document.createElement('canvas'); c.width = W; c.height = H; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; murs[n] = { x: c.getContext('2d'), t, W, H };
+    box(w + .28, h + .28, .14, S0.poil('#7a523d', { roughness: .45, clearcoat: .5 }), g, [0, 0, 0], .04); const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), S0.poil('#d8d8d8', { map: t, roughness: 1, clearcoat: 0, envMapIntensity: .1, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .32 })); p.position.z = .078; p.receiveShadow = true; g.add(p);
   }
   const { chaise, table } = sichuan({ root, S0, C, R, box, ball, cyl, mesh, mat });
   const rond = (r, c, x, z, h = .05) => cyl(r, r, h, c, root, [x, .28 + h / 2, z]);
@@ -141,6 +141,12 @@ rond(2.35, C.tapis, -.9, 1.2); { const m = new THREE.Mesh(new THREE.CircleGeomet
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals();
     const k = canele.userData.socle; mesh(g, C.caramel, k, [0, .18, 0]); cyl(.52, .6, .1, C.brun, k, [0, 1.8, 0]); ball(.17, C.corail, k, [0, 1.95, 0]); }
 
+  // ---- in Chinese the canelé turns into dumplings in a steamer
+  const vapeur = new THREE.Group(); vapeur.position.y = .84; vapeur.visible = false; canele.add(vapeur);
+  { const bb = S0.poil('#d2ac5c', { roughness: .5, clearcoat: .3 }), b2 = S0.poil('#b58b45', { roughness: .5, clearcoat: .3 }), v = mesh(new THREE.CylinderGeometry(.72, .7, .36, 48, 1, true), S0.poil('#d2ac5c', { roughness: .5, side: THREE.DoubleSide }), vapeur, [0, .19, 0]); void v; for (const y of [.03, .35]) mesh(new THREE.TorusGeometry(.72, .035, 8, 48), b2, vapeur, [0, y, 0]).rotation.x = Math.PI / 2; const f = cyl(.7, .7, .03, bb, vapeur, [0, .16, 0]); void f; for (let i = 0; i < 9; i++) box(1.3 * Math.sqrt(1 - ((i - 4) / 5.2) ** 2), .02, .03, b2, vapeur, [0, .18, (i - 4) * .14], .005);
+    const g = new THREE.SphereGeometry(1, 40, 24), p = g.attributes.position; for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const h = Math.max(0, y); z *= 1 - .86 * h ** 1.3; y = y < 0 ? y * .5 : y * 1.05 + h * .14 * Math.cos(x * 24) * (h > .55 ? 1 : 0); z += h > .5 ? Math.cos(x * 24) * .09 * h : 0; z += x * x * .32; p.setXYZ(i, x * .3, y * .19, z * .17); } g.computeVertexNormals();
+    const pate = S0.poil('#fdf3e0', { roughness: .35, clearcoat: .6 }); [[0, 0, .2], [.4, .1, 1.3], [-.4, -.08, 1.8], [.16, .4, .1], [-.24, .36, -.5], [.24, -.38, .5], [-.18, -.4, -.2]].forEach(([x, z, r]) => { const m = mesh(g, pate, vapeur, [x, .29, z]); m.rotation.y = r; }); }
+
   // ---- bed with sleeping pillow
   const lit = thing('sommeil', [-5.05, .27, 4.1]);
   box(4.3, .06, 3, C.tapis, root, [-3.9, .3, 5.1], .03);
@@ -166,7 +172,7 @@ rond(2.35, C.tapis, -.9, 1.2); { const m = new THREE.Mesh(new THREE.CircleGeomet
   cyl(.4, .44, .16, C.corail, bureau, [0, .92, -1.35]); cyl(.09, .28, .85, C.brun, bureau, [0, .44, -1.35]);
   const halo = new THREE.PointLight('#ffe08a', 0, 5, 1.2); halo.position.set(.6, 2.3, -.2); bureau.add(halo);
 
-  const OB = objets({ S0, C, R, box, ball, cyl, mesh, thing }); let minuterie = false;
+  const enseigne = new THREE.Group(); void enseigne; const OB = objets({ S0, C, R, box, ball, cyl, mesh, thing }); let minuterie = false;
   { const v = thing('fenetre', [4.1, 4.2, -R + .22]), m = new THREE.Mesh(new THREE.CircleGeometry(1.7, 32), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); v.add(m); }
 
   // ---- fig tree
@@ -244,7 +250,7 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
     ami: { via: [], at: [-3.85, -1.45], face: .95, pose: 'repos', dure: 9 }, livres: { via: [], at: [-.5, -5.05], face: Math.PI, pose: 'regarde', dure: 5 }, saison: { via: [], at: [-3.75, .95], face: -1.5, pose: 'parle', dure: 4 }, humeur: { via: [], at: MIL, face: F, pose: 'salut', dure: 3 }, nuit: { via: [], at: MIL, face: F, pose: 'salut', dure: 2.6 }, fee: { pose: 'salut', face: F, dure: 3 },
     liens: { via: [[.4, -3.4]], at: [-.6, -4.9], face: -2.3, pose: 'vole', puis: [-3.7, 2.7, -3.9], dure: 5 },
     ensemble: { via: [[-1.8, 4]], at: [-2.9, 4.6], face: 0, pose: 'couche1', puis: [-4.42, .84, 4.55], dure: 45 }, telephone: { via: [], at: [-.2, -5.05], face: 2.6, pose: 'telephone', dure: 8 },
-    horloge: { via: [], at: [-4.45, -1.75], face: -1.57, pose: 'regarde', dure: 5 }, radio: { via: [], at: [1.55, -.75], face: .6, pose: 'danse', dure: 7 }, valise: { via: [[-1.8, 4.2]], at: [-3.1, 6.55], face: -1.57, pose: 'parle', dure: 4 },
+    horloge: { via: [], at: [-4.45, -1.75], face: -1.57, pose: 'regarde', dure: 5 }, the: { via: [], at: [-.15, -3.35], face: -1.75, pose: 'parle', dure: 5 }, resol: { via: [[-1.8, 4]], at: [-2.9, 4.3], face: -1.57, pose: 'regarde', dure: 6 }, quiz: { via: [], at: [-.6, -5.05], face: Math.PI, pose: 'regarde', dure: 6 }, bisou: { via: [], at: [-3.9, -1.55], face: 2.3, pose: 'bisou', puis: [-3.22, SOL, -2.05], dure: 6 }, valise: { via: [[-1.8, 4.2]], at: [-3.1, 6.55], face: -1.57, pose: 'parle', dure: 4 },
     danse: { via: [], at: [4.2, .4], face: F, pose: 'danse', dure: 10 }, planche: { via: [], at: G, face: -F, pose: 'planche', dure: 10 }, yoga: { via: [], at: G, face: F, pose: 'yoga', dure: 11 }, force: { via: [], at: [4.7, 1.2], face: F, pose: 'force', dure: 10 }, corps: { via: [], at: G, face: F, pose: 'yoga', dure: 6 },
     flane1: { via: [], at: [1.2, 3], face: F, pose: 'repos', dure: 7 }, flane2: { via: [], at: [.9, -2.4], face: .5, pose: 'repos', dure: 7 }, flane3: { via: [], at: [-3.6, -1.4], face: 1.2, pose: 'repos', dure: 6 }, flane4: { via: [], at: [-1.6, 4.4], face: F, pose: 'repos', dure: 6 }
   }; { const e = fee.userData.Z - 1.3; lieux.travail.puis[1] -= e; lieux.sommeil.puis[1] -= e * .34; lieux.ensemble.puis[1] -= e * .34; } lieux.journal = { ...lieux.travail, dure: 9 };
@@ -283,6 +289,11 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
   function garnit(n) { if (n === moisVu) return; moisVu = n; for (const g of [etal, crochet, pot]) for (const o of [...g.children]) { g.remove(o); o.traverse(q => q.geometry?.dispose()); } const s = saison(n, S0); s.panier.position.y = .83; s.panier.scale.setScalar(.92); etal.add(s.panier); crochet.add(s.pend); pot.add(s.vase); s.vase.scale.setScalar(.8); }
   const bulle = document.createElement('p'); bulle.className = 'bulle-ami'; bulle.lang = 'fr'; bulle.setAttribute('aria-live', 'polite'); el.append(bulle); let parleFin = 0, couette = 0; const tv3 = new THREE.Vector3();
   const CH = [-2.5, -2.75], ami = thing('ami', [0, 0, 0]); chaise(CH[0], CH[1], F); const lui = makeFairy(S0, 'ami'), CHAISE = [CH[0] - .085, CH[1] - .085]; lui.position.set(CHAISE[0], SOL, CHAISE[1]); lui.rotation.y = F; ami.add(lui, lui.userData.monde); lui.userData.fait('guitare');
+  { const h = thing('the', [-1.45, 1.1, -3.7]), m = new THREE.Mesh(new THREE.SphereGeometry(.55, 12, 8), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); h.add(m); }
+  // kisses: a flight of hearts; and the little cloud that shows how the other one feels
+  const coeur = (() => { const c = new THREE.Shape(); c.moveTo(0, -.5); c.bezierCurveTo(-.75, .05, -.5, .62, 0, .28); c.bezierCurveTo(.5, .62, .75, .05, 0, -.5); return new THREE.ExtrudeGeometry(c, { depth: .16, bevelEnabled: true, bevelSize: .07, bevelThickness: .07, bevelSegments: 3 }); })(), coeurs = Array.from({ length: 14 }, (_, i) => { const m = new THREE.Mesh(coeur, S0.poil(['#e0563c', '#f29aa6', '#f7c4c0'][i % 3], { roughness: .3, clearcoat: 1, transparent: true })); m.visible = false; m.raycast = () => {}; root.add(m); return { m, t: -1 }; }); let bisous = 0;
+  function embrasse() { const L = coeurs; L.forEach((c, i) => { c.t = -i * .22; c.x = (Math.random() - .5) * 1.2; c.v = Math.random() * 6; }); bisous = 1; reveille(); }
+  const cAutre = document.createElement('canvas'); cAutre.width = 256; cAutre.height = 176; const tAutre = new THREE.CanvasTexture(cAutre); tAutre.colorSpace = THREE.SRGBColorSpace; const nuee = new THREE.Sprite(new THREE.SpriteMaterial({ map: tAutre, transparent: true, depthTest: false })); nuee.scale.set(1.5, 1.03, 1); nuee.renderOrder = 6; nuee.visible = false; nuee.raycast = () => {}; scene.add(nuee);
   const repose = lui.userData.guitare().clone(); repose.scale.setScalar(1.95); repose.position.set(-3.35, .95, -2.35); repose.rotation.set(-.22, .9, 1.45, 'YXZ'); repose.visible = false; root.add(repose);
   // he leaves the guitar only to lie down beside her
   let trajet = [], lit2 = 0; const LIT = [[-3.2, -1.2], [-3.4, 1.6], [-2.6, 4.2]];
@@ -333,7 +344,7 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
   toileC.addEventListener('wheel', e => { if (!e.ctrlKey && !poche) return; e.preventDefault(); const r = toileC.getBoundingClientRect(); grossit(gros * Math.exp(-e.deltaY * .006), e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); }, { passive: false });
   // name tags: they say what each thing is for, and are real buttons
   const noms = document.createElement('div'); noms.id = 'noms'; noms.hidden = true; el.append(noms);
-  const NOMS = [['liens', '惦记的人', -6, 4.9, -6], ['horloge', '计时', -6.6, 6.0, -1.5], ['saison', '当季', -4.75, 2.0, .7], ['sommeil', '睡眠', -5.05, 1.7, 4.3], ['ami', '他', -2.5, 4.1, -2.75], ['canele', '我们俩', -.9, 2.5, 1.2], ['livres', '书柜', -1.2, 1.2, -5.9], ['telephone', '家人', -.2, 2.75, -6.3], ['fenetre', '天气', 4.1, 4.6, -6.8], ['calendrier', '日历', 6.43, 5.1, -6.8], ['journal', '日记', 4.4, 2.0, -4.2], ['radio', '每日法语', 2.5, 2.1, -1.35], ['corps', '运动', 4.6, .9, .9], ['coquille', '灵感', 1.5, 3.0, 5.5], ['cochon', '小金库', 5.5, 2.4, 5.5], ['valise', '搬记录', -5.75, 1.5, 6.6], ['humeur', '心情', 6.2, -3.1, 6.2]].map(([n, l, x, y, z]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = () => clique(things.find(t => t.userData.name === n)); noms.append(b); return { b, p: new THREE.Vector3(x, y, z), w: 0 }; });
+  const NOMS = [['liens', '惦记的人', -6, 4.9, -6], ['horloge', '时间', -6.6, 6.0, -1.5], ['saison', '菜谱', -4.75, 2.0, .7], ['sommeil', '睡眠', -5.05, 1.7, 4.3], ['ami', '他', -2.1, 1.0, -2.3], ['canele', '法语课', -.9, 2.5, 1.2], ['livres', '书柜', -1.2, 1.2, -5.9], ['telephone', '家人', -.2, 2.75, -6.3], ['fenetre', '天气', 4.1, 4.6, -6.8], ['calendrier', '日历', 6.43, 5.1, -6.8], ['journal', '日记', 4.4, 2.0, -4.2], ['resol', '新年愿望', -6.7, 5.6, 4.15], ['quiz', '问答', -.62, 5.4, -6.7], ['the', '我们俩', -1.3, 2.15, -3.9], ['corps', '运动', 4.6, .9, .9], ['coquille', '灵感', 1.5, 3.0, 5.5], ['cochon', '小金库', 5.5, 2.4, 5.5], ['valise', '语言', -5.75, 1.5, 6.6], ['humeur', '心情', 6.2, -3.1, 6.2]].map(([n, l, x, y, z]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = () => clique(things.find(t => t.userData.name === n)); noms.append(b); return { n, b, p: new THREE.Vector3(x, y, z), w: 0 }; });
   function etiquette() { const W = toileC.clientWidth, H = toileC.clientHeight, L = NOMS.map(o => { o.w ||= o.b.offsetWidth; tv3.copy(o.p).project(cam); return { o, x: (tv3.x + 1) / 2 * W, y: (1 - tv3.y) / 2 * H }; }).sort((a, b) => a.y - b.y); L.forEach((a, i) => { const dehors = a.x < -14 || a.x > W + 14 || a.y < (poche && W < 520 ? 92 : 0) || a.y > H; a.o.b.style.visibility = dehors ? 'hidden' : ''; if (dehors) { a.y = -999; return; } a.x = Math.max(a.o.w / 2 + 4, Math.min(W - a.o.w / 2 - 4, a.x)); for (let k = 0; k < i; k++) { const b = L[k]; if (Math.abs(a.x - b.x) < (a.o.w + b.o.w) / 2 + 3 && Math.abs(a.y - b.y) < 27) a.y = b.y + 27; } a.o.b.style.transform = `translate(calc(${a.x.toFixed(1)}px - 50%),calc(${a.y.toFixed(1)}px - 50%))`; }); }
 
   // ---- loop; it pauses when the house is off screen
@@ -354,9 +365,11 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
     for (const o of rayons.children) if (o.userData.z > .002) { o.userData.z = tend(o.userData.z, 0, 2.6, d); o.position.z = .1 + o.userData.z; } 
     if (sonnerie > .01) { sonnerie = tend(sonnerie, 0, .8, d); combine.position.y = .3 + Math.abs(Math.sin(s * 26)) * .07 * sonnerie; combine.rotation.x = Math.sin(s * 40) * .12 * sonnerie; }
     if (parleFin) { if (t > parleFin) { parleFin = 0; bulle.style.opacity = 0; } else { lui.userData.tete.getWorldPosition(tv3); tv3.y += lit2 === 2 ? .9 : 1.55; tv3.project(cam); const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight, l = bulle.offsetWidth / 2 + 8, x = (tv3.x + 1) / 2 * w, X = Math.max(l, Math.min(w - l, x)); bulle.style.transform = `translate(calc(${X.toFixed(1)}px - 50%),calc(${Math.max(bulle.offsetHeight + 14, (1 - tv3.y) / 2 * h).toFixed(1)}px - 100%))`; bulle.style.setProperty('--q', (x - X).toFixed(1) + 'px'); } }
+    if (bisous) { let v = 0; lui.userData.tete.getWorldPosition(tv3); root.worldToLocal(tv3); for (const c of coeurs) { if (c.t > 1) { c.m.visible = false; continue; } v = 1; c.t += d / 2.4; c.m.visible = c.t > 0; if (c.t > 0) { const k = c.t; c.m.position.set(tv3.x + c.x + Math.sin(k * 6 + c.v) * .25 - .2, tv3.y + .5 + k * 3.4, tv3.z + .7 - c.x); c.m.rotation.set(0, angle, Math.sin(k * 5 + c.v) * .3); c.m.scale.setScalar(.34 * Math.min(1, k * 5)); c.m.material.opacity = Math.min(1, (1 - k) * 3); } } bisous = v; }
+    if (nuee.visible) { lui.userData.tete.getWorldPosition(tv3); nuee.position.set(tv3.x, tv3.y + 2.05 + Math.sin(s * 1.4) * .06 * m, tv3.z); nuee.material.opacity = parleFin ? 0 : 1; }
     OB.bat(m ? s : 0, minuterie); if (!noms.hidden) etiquette();
     renderer.render(scene, cam);
-    if (actif && visible && (m || t < finCalme || parleFin || etapes.length)) boucle();
+    if (actif && visible && (m || t < finCalme || parleFin || bisous || etapes.length)) boucle();
   }
   let finCalme = 0;
   function boucle() { if (!demande && !fini) demande = requestAnimationFrame(pas); }
@@ -370,7 +383,8 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
   return {
     va,
     fin() { fini = true; cancelAnimationFrame(demande); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); bulle.remove(); noms.remove(); },
-    heure(h, n, court) { OB.heure(h, n); if (minuterie !== court) { minuterie = court; reveille(); } }, jour(...a) { OB.jour(...a); reveille(); }, poche(oui) { if (oui === poche) return; poche = oui; dec.x = dec.y = 0; const w = el.clientWidth, h = el.clientHeight; gros = oui ? (w < h ? 2 : 1.5) : 1; taille(); el.dispatchEvent(new CustomEvent('zoom', { detail: gros > 1.25 })); }, zoom() { grossit(gros > 1.25 ? 1 : 2.2); }, noms(oui) { noms.hidden = !oui; reveille(); },
+    heure(h, n, court) { OB.heure(h, n); if (minuterie !== court) { minuterie = court; reveille(); } }, jour(...a) { OB.jour(...a); reveille(); }, langue(l) { const zh = l === 'zh'; vapeur.visible = zh; canele.userData.socle.visible = !zh; reveille(); }, bisou(moi) { if (moi) va('bisou', embrasse); else embrasse(); reveille(); }, mur(n, f) { const o = murs[n]; o.x.setTransform(1, 0, 0, 1, 0, 0); f(o.x, o.W, o.H); o.t.needsUpdate = true; reveille(); }, autre(svg) { nuee.visible = !!svg; if (svg) { const i = new Image(); i.onload = () => { const x = cAutre.getContext('2d'); x.clearRect(0, 0, 256, 176); x.drawImage(i, 0, 0, 256, 176); tAutre.needsUpdate = true; reveille(); }; i.src = 'data:image/svg+xml,' + encodeURIComponent(svg); } reveille(); }, renomme(n, l) { const o = NOMS.find(o => o.n === n); if (o) { o.b.textContent = l; o.w = 0; } },
+    poche(oui) { if (oui === poche) return; poche = oui; dec.x = dec.y = 0; const w = el.clientWidth, h = el.clientHeight; gros = oui ? (w < h ? 2 : 1.5) : 1; taille(); el.dispatchEvent(new CustomEvent('zoom', { detail: gros > 1.25 })); }, zoom() { grossit(gros > 1.25 ? 1 : 2.2); }, noms(oui) { noms.hidden = !oui; reveille(); },
     ensemble() { va('ensemble'); rejoint(); reveille(); }, sonne() { va('telephone'); sonnerie = 1; reveille(); },
     ami(t) { bulle.textContent = t; bulle.style.opacity = 1; parleFin = performance.now() + 4500 + t.length * 65; reveille(); }, livres(L) { range(L); reveille(); }, mois(n) { garnit(n); reveille(); },
     suivre(oui) { mode = oui ? 1 : 0; gros = 1; dec.x = dec.y = 0; el.dispatchEvent(new CustomEvent('zoom', { detail: false })); reveille(); },

@@ -1,4 +1,4 @@
-// Things that open the notebooks which had no object yet: a pendulum clock, an old radio, a tear-off calendar, a suitcase.
+// Things that open the notebooks which had no object yet: a pendulum clock, a tear-off calendar, a suitcase.
 import * as THREE from 'three';
 const toile = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return [c.getContext('2d'), t]; };
 export function objets({ S0, C, R, box, ball, cyl, mesh, thing }) {
@@ -14,12 +14,6 @@ export function objets({ S0, C, R, box, ball, cyl, mesh, thing }) {
   const aig = (l, w, z) => { const g = new THREE.Group(); g.position.set(0, .36, z); H.add(g); box(w, l, .018, P('#3a2620', .4, .5), g, [0, l / 2 - .05, 0], .006); return g; }, petite = aig(.27, .045, .185), grande = aig(.4, .032, .205); ball(.035, or, H, [0, .36, .215]);
   const fond = new THREE.Mesh(new THREE.PlaneGeometry(.66, .74), P('#3b241b', .8, 0)); fond.position.set(0, -.62, .156); H.add(fond); for (const [w, h, X, Y] of [[.74, .05, 0, -.24], [.74, .05, 0, -1.0], [.05, .8, -.35, -.62], [.05, .8, .35, -.62]]) box(w, h, .05, or, H, [X, Y, .165], .015);
   const bal = new THREE.Group(); bal.position.set(0, -.2, .185); H.add(bal); box(.022, .5, .015, or, bal, [0, -.26, 0], .005); const lent = cyl(.13, .13, .035, P('#d9ae5f', .2, 1), bal, [0, -.54, 0]); lent.rotation.x = Math.PI / 2;
-  // ---- radio
-  const radio = thing('radio', [2.5, .27, -1.35]), D = new THREE.Group(); D.rotation.y = Math.PI / 4; radio.add(D); for (const a of [-.42, .42]) for (const b of [-.17, .17]) { const p = cyl(.045, .03, .5, bois2, D, [a, .25, b]); p.rotation.z = a * .3; }
-  box(1.35, .92, .58, P('#c9674f', .35, .8), D, [0, .93, 0], .16); box(1.18, .75, .06, creme, D, [0, .93, .28], .09);
-  { const [y, t] = toile(256, 256); y.fillStyle = '#c9a26a'; y.fillRect(0, 0, 256, 256); for (let j = 0; j < 32; j++) for (let i = 0; i < 32; i++) { y.fillStyle = (i + j) % 2 ? '#b58b52' : '#e0c08a'; y.fillRect(i * 8 + 1, j * 8 + 1, 6, 6); } plan(.56, .56, t, D, [-.26, .93, .318]); for (let i = 0; i < 4; i++) box(.58, .022, .02, or, D, [-.26, .74 + i * .127, .325], .006); }
-  { const [y, t] = toile(256, 160); y.fillStyle = '#fff1c9'; y.fillRect(0, 0, 256, 160); y.fillStyle = '#4a332b'; y.font = '600 27px Georgia,serif'; y.textAlign = 'center'; y.fillText('PARIS', 66, 44); y.fillText('LYON', 188, 44); y.fillText('ARLES', 70, 144); y.fillText('NICE', 190, 144); y.fillRect(14, 76, 228, 4); for (let i = 0; i < 15; i++) y.fillRect(18 + i * 15.6, 66, 3, 24); y.fillStyle = '#c9533d'; y.fillRect(150, 54, 6, 48); plan(.46, .28, t, D, [.32, 1.08, .318], { emissive: '#ffd98a', emissiveIntensity: .12 }); }
-  const bout = [.19, .45].map(q => { const b = cyl(.075, .085, .07, or, D, [q, .77, .34]); b.rotation.x = Math.PI / 2; return b; }); void bout; { const a = cyl(.014, .018, 1, or, D, [.42, 1.82, -.12]); a.rotation.z = -.32; ball(.035, or, D, [.58, 2.3, -.12]); }
   // ---- calendar
   const cal = thing('calendrier', [6.43, 4.15, -R + .2]), [q, tq] = toile(256, 340); box(.86, 1.2, .06, bois, cal, [0, 0, 0], .04); box(.76, .98, .1, creme, cal, [0, -.06, .03], .02); plan(.74, .96, tq, cal, [0, -.06, .085]); cyl(.03, .03, .08, or, cal, [0, .5, .05]).rotation.x = Math.PI / 2;
   // ---- suitcase
@@ -29,6 +23,6 @@ export function objets({ S0, C, R, box, ball, cyl, mesh, thing }) {
   return {
     heure(h, m) { petite.rotation.z = -((h % 12) + m / 60) * Math.PI / 6; grande.rotation.z = -m * Math.PI / 30; },
     bat(s, court) { bal.rotation.z = Math.sin(s * (court ? 4.2 : 2.6)) * (court ? .34 : .2); lent.material.color.set(court ? '#e0563c' : '#d9ae5f'); },
-    jour(mois, n, lune) { q.fillStyle = '#fffaf0'; q.fillRect(0, 0, 256, 340); q.fillStyle = '#c9533d'; q.fillRect(0, 0, 256, 74); q.fillStyle = '#fffaf0'; q.font = '700 44px "PingFang SC","Noto Sans CJK SC",sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(mois + '月', 128, 39); q.fillStyle = '#c9533d'; q.font = '700 168px Georgia,serif'; q.fillText(n, 128, 176); q.fillStyle = '#4a332b'; q.font = '600 38px "PingFang SC","Noto Sans CJK SC",sans-serif'; q.fillText(lune, 128, 298, 236); tq.needsUpdate = true; }
+    jour(mois, n, lune) { q.fillStyle = '#fffaf0'; q.fillRect(0, 0, 256, 340); q.fillStyle = '#c9533d'; q.fillRect(0, 0, 256, 74); q.fillStyle = '#fffaf0'; q.font = '700 44px "PingFang SC","Noto Sans CJK SC",sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(mois, 128, 39, 236); q.fillStyle = '#c9533d'; q.font = '700 168px Georgia,serif'; q.fillText(n, 128, 176); q.fillStyle = '#4a332b'; q.font = '600 38px "PingFang SC","Noto Sans CJK SC",sans-serif'; q.fillText(lune, 128, 298, 236); tq.needsUpdate = true; }
   };
 }

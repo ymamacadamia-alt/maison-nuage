@@ -196,6 +196,7 @@ export function makeFairy(S0, nom) {
     guitare: t => ({ y: .5, bx: .1 + S(t * 1.65) * .02, bz: S(t * .82) * .03, jgx: -1.45, jdx: -1.5, jgz: -.2, jdz: .16, ngx: 1.42, ndx: 1.35 + Math.max(0, S(t * 6.6)) * .12, tx: .16 + S(t * 1.65) * .05, ty: -.3 + S(t * .4) * .16, tz: S(t * .82) * .09 }),
     couche1: t => ({ y: .34, rx: -1.5, tx: .12, tz: .3 + S(t * .5) * .03, agz: -.5, adz: .3, agx: -.1, adx: -.3, cgx: -.2, cdx: -.25, bx: S(t * 1.4) * .025, ev: -.35 }),
     couche2: t => ({ y: .34, rx: -1.5, tx: .12, tz: -.3 + S(t * .5 + 1) * .03, agz: -.18, adz: .5, agx: -.1, adx: -.1, cgx: -.2, cdx: -.2, bx: S(t * 1.3 + 1) * .025, ev: -.35 }),
+    bisou: t => ({ y: .94, bx: .3 + S(t * 2) * .02, tx: -.12, tz: .16, agx: -.7, adx: -.7, cgx: -.9, cdx: -.9, agz: .1, adz: -.1, ev: -.35 }),
     telephone: t => ({ y: .92, tz: .16 + S(t * 1.4) * .05, ty: -.15, adx: -.5, adz: .55, cdx: -2.3, cdz: -.55, agx: -.3, agz: -.25, cgx: -.9, bz: S(t * .9) * .05 }),
     travail: t => { const reve = S(t * .28) > .82; return { y: 1.0, bx: .16, jgx: -1.5, jdx: -1.5, ngx: 1.45, ndx: 1.45, agx: -.95, adx: -.95 + S(t * 9) * .05, agz: .22, adz: -.12 + S(t * 2.3) * .16, cgx: -.75, cdx: -.72 + S(t * 11) * .07, tx: reve ? -.2 : .24 + S(t * 1.1) * .03, ty: reve ? .35 : S(t * 2.3) * .08, tz: reve ? .2 : -.06, ev: -.12 }; },
     danse: t => { const s = S(t * 4.6), c = Math.cos(t * 4.6); return { y: .93 + A(s) * .16, bz: s * .2, by: c * .3, tz: -s * .22, agz: -1.7 - s * .75, adz: 1.7 - s * .75, cgz: -.5, cdz: .5, cgx: -.2, cdx: -.2, jgz: -.12 - Math.max(0, s) * .5, jdz: .12 + Math.max(0, -s) * .5, ngx: Math.max(0, -s) * .7, ndx: Math.max(0, s) * .7, ev: .32 }; },
@@ -224,7 +225,7 @@ export function makeFairy(S0, nom) {
       bv.x += ((dx - e.bz * .35) - balance.x) * 60 * d; bv.y += ((dz - e.bx * .3) - balance.y) * 60 * d; bv.multiplyScalar(Math.exp(-6 * d)); balance.addScaledVector(bv, d * 2.2).clampLength(0, .28);
       ev2 = lerp(ev2, .42 + e.ev, 1 - Math.exp(-6 * d)); evase = ev2; plisse(temps, m);
       cligne -= d; const ferme = cligne < 0 && cligne > -.13; if (cligne < -.13) cligne = 1.8 + Math.random() * 3.2;
-      visage(pose === 'dort' || pose.startsWith('couche') ? 'dort' : pose === 'danse' ? 'rit' : ferme ? 'dort' : 'ouvert', pose === 'danse' || pose === 'salut' || pose === 'donne' ? 'joie' : pose === 'planche' || pose === 'force' || pose === 'parle' ? 'o' : 'sourit');
+      visage(pose === 'bisou' || pose === 'dort' || pose.startsWith('couche') ? 'dort' : pose === 'danse' ? 'rit' : ferme ? 'dort' : 'ouvert', pose === 'danse' || pose === 'salut' || pose === 'donne' ? 'joie' : pose === 'planche' || pose === 'force' || pose === 'parle' ? 'o' : 'sourit');
       if (mobile) mobile.rotation.set(-balance.y * .25 + Math.sin(temps * 1.7) * .008 * m, 0, balance.x * .25);
       g.updateWorldMatrix(true, true); const n = Math.max(1, Math.round(d / .0084)); for (let i = 0; i < n; i++) coiffe(Math.min(.0167, d / n || .008), temps, sol, m);
     }
