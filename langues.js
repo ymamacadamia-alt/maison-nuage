@@ -1,5 +1,18 @@
 // The page is written in Chinese; this turns it into English or French as it appears. {} stands for a changing part.
 const MOTS = `
+冥想|Meditation|Méditation
+分钟|minutes|minutes
+海浪声|Sound of waves|Bruit des vagues
+开始坐|Start sitting|Commencer
+吸气|Breathe in|Inspire
+呼气|Breathe out|Expire
+以前的灵感|Earlier ideas|Les idées d'avant
+每坐一次，贝壳里多一颗珍珠|Each sitting adds a pearl to the shell|Chaque séance ajoute une perle
+最近七天坐了 {} 分钟，一共 {} 颗珍珠|{} minutes in the last seven days. Pearls: {}|{} minutes ces sept derniers jours. Perles : {}
+坐了 {} 分钟，贝壳里多了一颗珍珠|{} minutes of stillness, one more pearl|{} minutes de calme, une perle de plus
+太短了，这次不记|Too short to count this time|Trop court, celle-ci ne compte pas
+坐一会儿吧|Sit for a moment|Assieds-toi un instant
+饺子出笼了，学一课吧|The dumplings are ready. Time for a lesson|Les raviolis sont prêts. Une leçon ?
 拖一拖房子，点一点里面的东西|Drag the house, touch what's inside|Fais tourner la maison, touche ce qu'il y a dedans
 让她去书桌|Send her to the desk|Au bureau pour
 从|from|depuis
