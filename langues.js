@@ -75,7 +75,33 @@ iPhone 装|On your iPhone install|Sur l'iPhone, installe
 写一道新的|New recipe|Nouvelle recette
 删掉这道|Delete|Supprimer
 联机以后，对方的愿望会出现在这里。点竹凳上的茶碗去联机。|Once linked, the other one's resolutions show here. Touch the tea bowl on the bamboo stool to link.|Une fois reliés, les résolutions de l'autre s'affichent ici. Touche le bol de thé sur le tabouret.
-每天三道，两个人同样的题|three a day, the same for both|trois par jour, les mêmes pour vous deux
+一局五题，想玩多少局都行|rounds of five, as many as you like|cinq questions par manche, à l'infini
+选题目|Choose a subject|Choisir un sujet
+每题 12 秒，答得越快分越高，最后一题双倍。|12 seconds each. The faster, the more points. The last one counts double.|12 secondes par question. Plus c'est rapide, plus ça rapporte. La dernière compte double.
+最近几局|Recent rounds|Dernières manches
+再来一局|Another round|Encore une
+换题目|Change subject|Changer de sujet
+还没玩|not played yet|pas encore joué
+答对 {}%，最多连对 {}|{}% right, best run {}|{} % de réussite, série de {}
+接着玩，第 {} 局|Go on with round {}|Reprendre la manche {}
+开始第 {} 局|Start round {}|Commencer la manche {}
+五题全对！|Five out of five!|Cinq sur cinq !
+答对 {} 题|{} right|{} bonnes réponses
+对方还没玩这一局，题目会一样|The other one hasn't played this round. The questions will be the same|L'autre n'a pas encore joué cette manche. Les questions seront les mêmes
+对方这局 {} 分，比你高|The other one got {}, more than you|L'autre a fait {}, mieux que toi
+对方这局 {} 分，你赢了|The other one got {}. You win|L'autre a fait {}. Tu gagnes
+打平了！|A draw!|Égalité !
+来一局？|A round?|Une manche ?
+全部混着来|A bit of everything|Un peu de tout
+国旗|Flags|Drapeaux
+首都|Capitals|Capitales
+国家轮廓|Country shapes|Silhouettes
+地理|Geography|Géographie
+历史|History|Histoire
+科学|Science|Sciences
+数学|Maths|Maths
+艺术和音乐|Art and music|Arts et musique
+词语|Words|Mots
 语言、搬家|language, moving|langue, déménagement
 界面语言|Language|Langue
 每天学一点|Learn a little every day|Apprendre un peu chaque jour
