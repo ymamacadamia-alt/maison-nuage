@@ -373,10 +373,10 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
     if (bisous) { let v = 0; lui.userData.tete.getWorldPosition(tv3); root.worldToLocal(tv3); for (const c of coeurs) { if (c.t > 1) { c.m.visible = false; continue; } v = 1; c.t += d / 2.4; c.m.visible = c.t > 0; if (c.t > 0) { const k = c.t; c.m.position.set(tv3.x + c.x + Math.sin(k * 6 + c.v) * .25 - .2, tv3.y + .5 + k * 3.4, tv3.z + .7 - c.x); c.m.rotation.set(0, angle, Math.sin(k * 5 + c.v) * .3); c.m.scale.setScalar(.34 * Math.min(1, k * 5)); c.m.material.opacity = Math.min(1, (1 - k) * 3); } } bisous = v; }
     if (nuee.visible) { lui.userData.tete.getWorldPosition(tv3); nuee.position.set(tv3.x, tv3.y + 2.05 + Math.sin(s * 1.4) * .06 * m, tv3.z); nuee.material.opacity = parleFin && porteVoix === lui ? 0 : 1; }
     OB.bat(m ? s : 0, minuterie); if (!noms.hidden) etiquette();
-    renderer.render(scene, cam);
+    renderer.render(scene, cam); if (images < 12 && ++images === 12) dessinee();
     if (actif && visible && (m || t < finCalme || parleFin || bisous || etapes.length)) boucle();
   }
-  let finCalme = 0;
+  let finCalme = 0, images = 0, dessinee; const pret = new Promise(ok => dessinee = ok); // the hair has settled by the twelfth frame
   function boucle() { if (!demande && !fini) demande = requestAnimationFrame(pas); }
   function reveille() { finCalme = performance.now() + 2500; boucle(); }
   function draw() { reveille(); }
@@ -386,7 +386,7 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
   dessineVisage(''); camera(); taille(); boucle();
 
   return {
-    va,
+    va, pret,
     fin() { fini = true; cancelAnimationFrame(demande); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); bulle.remove(); noms.remove(); },
     heure(h, n, court) { OB.heure(h, n); if (minuterie !== court) { minuterie = court; reveille(); } }, jour(...a) { OB.jour(...a); reveille(); }, langue(l) { const zh = l === 'zh'; vapeur.visible = zh; canele.userData.socle.visible = !zh; reveille(); }, bisou(moi) { if (moi) va('bisou', embrasse); else embrasse(); reveille(); }, mur(n, f) { const o = murs[n]; o.x.setTransform(1, 0, 0, 1, 0, 0); f(o.x, o.W, o.H); o.t.needsUpdate = true; reveille(); }, autre(svg) { nuee.visible = !!svg; if (svg) { const i = new Image(); i.onload = () => { const x = cAutre.getContext('2d'); x.clearRect(0, 0, 256, 176); x.drawImage(i, 0, 0, 256, 176); tAutre.needsUpdate = true; reveille(); }; i.src = 'data:image/svg+xml,' + encodeURIComponent(svg); } reveille(); }, renomme(n, l) { const o = NOMS.find(o => o.n === n); if (o) { o.b.textContent = l; o.w = 0; } },
     dort(oui) { actif = !oui; if (actif) { avant = performance.now(); boucle(); } },

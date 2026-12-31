@@ -414,5 +414,5 @@ $('loupe').onclick = () => maison?.zoom(); $('maison').addEventListener('zoom', 
 $('pastille').onclick = () => { ouvre('t-temps'); };
 traduit(); if (petit.matches) $('dit').textContent = '两指放大，单指挪动，点东西就能记';
 let suit = false; $('suivre').onclick = () => { suit = !suit; $('suivre').setAttribute('aria-pressed', suit); maison?.suivre(suit); };
-import('./house.js').then(m => { construit = m.createHouse; batit(); }).catch(e => { console.error(e); $('dit').textContent = '房子没能打开，旁边的小组件照样能用'; $('dit').style.opacity = 1; clearTimeout(taire); });
+import('./house.js').then(async m => { construit = m.createHouse; batit(); await Promise.race([Promise.all([maison?.pret, document.fonts?.ready]), new Promise(ok => setTimeout(ok, 6000))]); window.leveRideau?.(); }).catch(e => { console.error(e); window.leveRideau?.(); $('dit').textContent = '房子没能打开，旁边的小组件照样能用'; $('dit').style.opacity = 1; clearTimeout(taire); });
 if (store.get('med', null)) medite();
