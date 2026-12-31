@@ -5,6 +5,7 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { makeFairy } from './fairy.js';
 import { makeStyle } from './style.js';
+import { objets } from './objets.js';
 import { saison } from './saisons.js';
 import { sichuan, brocart, tapisRond } from './sichuan.js';
 import { makePig, envOf } from './pig.js';
@@ -129,7 +130,6 @@ rond(2.35, C.tapis, -.9, 1.2); { const m = new THREE.Mesh(new THREE.CircleGeomet
   ball(.72, C.jaune, sport, [1.65, .78, -1.65]);
   { const r = new THREE.Group(); r.position.set(1.85, .08, .9); sport.add(r); box(.6, .1, 2, C.bois, r, [0, .62, 0], .04); box(.6, .1, 2, C.bois, r, [0, .2, 0], .04); for (const z of [-.9, .9]) box(.5, .75, .1, C.bois, r, [0, .4, z], .04);
     for (const [y, l, q] of [[.78, [-.6, 0, .6], .15], [.36, [-.5, .5], .19]]) for (const z of l) { const d = cyl(.045, .045, .56, C.lait, r, [0, y, z]); d.rotation.z = Math.PI / 2; for (const x of [-.24, .24]) { const p = cyl(q, q, .14, y > .5 ? C.rose : C.vert, r, [x, y, z]); p.rotation.z = Math.PI / 2; } } }
-  { const b = new THREE.Group(); b.position.set(-1.85, .08, -1.9); sport.add(b); box(.75, 1.1, .65, C.lait, b, [0, .56, 0], .12); for (const [y, q] of [[.36, .23], [.8, .13]]) { const o = cyl(q, q, .06, C.brun, b, [0, y, .33]); o.rotation.x = Math.PI / 2; } }
 
   // ---- canelé on the tea table
   const canele = thing('canele', [-.9, .32, 1.2]); cyl(.92, .92, .13, C.bois, canele, [0, .78, 0]); cyl(.1, .32, .72, C.bois, canele, [0, .37, 0]);
@@ -165,6 +165,9 @@ rond(2.35, C.tapis, -.9, 1.2); { const m = new THREE.Mesh(new THREE.CircleGeomet
   const cloche = mesh(new THREE.ConeGeometry(.34, .46, 7, 1, true), S0.neuf(C.jaune, { side: THREE.DoubleSide, emissive: C.jaune, emissiveIntensity: 0 }), bureau, [.75, 2.7, -.25], false);
   cyl(.4, .44, .16, C.corail, bureau, [0, .92, -1.35]); cyl(.09, .28, .85, C.brun, bureau, [0, .44, -1.35]);
   const halo = new THREE.PointLight('#ffe08a', 0, 5, 1.2); halo.position.set(.6, 2.3, -.2); bureau.add(halo);
+
+  const OB = objets({ S0, C, R, box, ball, cyl, mesh, thing }); let minuterie = false;
+  { const v = thing('fenetre', [4.1, 4.2, -R + .22]), m = new THREE.Mesh(new THREE.CircleGeometry(1.7, 32), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); v.add(m); }
 
   // ---- fig tree
   const arbre = thing('corps', [-5, .27, -5.75]);
@@ -241,6 +244,7 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
     ami: { via: [], at: [-3.85, -1.45], face: .95, pose: 'repos', dure: 9 }, livres: { via: [], at: [-.5, -5.05], face: Math.PI, pose: 'regarde', dure: 5 }, saison: { via: [], at: [-3.75, .95], face: -1.5, pose: 'parle', dure: 4 }, humeur: { via: [], at: MIL, face: F, pose: 'salut', dure: 3 }, nuit: { via: [], at: MIL, face: F, pose: 'salut', dure: 2.6 }, fee: { pose: 'salut', face: F, dure: 3 },
     liens: { via: [[.4, -3.4]], at: [-.6, -4.9], face: -2.3, pose: 'vole', puis: [-3.7, 2.7, -3.9], dure: 5 },
     ensemble: { via: [[-1.8, 4]], at: [-2.9, 4.6], face: 0, pose: 'couche1', puis: [-4.42, .84, 4.55], dure: 45 }, telephone: { via: [], at: [-.2, -5.05], face: 2.6, pose: 'telephone', dure: 8 },
+    horloge: { via: [], at: [-4.45, -1.75], face: -1.57, pose: 'regarde', dure: 5 }, radio: { via: [], at: [1.55, -.75], face: .6, pose: 'danse', dure: 7 }, valise: { via: [[-1.8, 4.2]], at: [-3.1, 6.55], face: -1.57, pose: 'parle', dure: 4 },
     danse: { via: [], at: [4.2, .4], face: F, pose: 'danse', dure: 10 }, planche: { via: [], at: G, face: -F, pose: 'planche', dure: 10 }, yoga: { via: [], at: G, face: F, pose: 'yoga', dure: 11 }, force: { via: [], at: [4.7, 1.2], face: F, pose: 'force', dure: 10 }, corps: { via: [], at: G, face: F, pose: 'yoga', dure: 6 },
     flane1: { via: [], at: [1.2, 3], face: F, pose: 'repos', dure: 7 }, flane2: { via: [], at: [.9, -2.4], face: .5, pose: 'repos', dure: 7 }, flane3: { via: [], at: [-3.6, -1.4], face: 1.2, pose: 'repos', dure: 6 }, flane4: { via: [], at: [-1.6, 4.4], face: F, pose: 'repos', dure: 6 }
   }; { const e = fee.userData.Z - 1.3; lieux.travail.puis[1] -= e; lieux.sommeil.puis[1] -= e * .34; lieux.ensemble.puis[1] -= e * .34; } lieux.journal = { ...lieux.travail, dure: 9 };
@@ -296,26 +300,48 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
   const nuees = new THREE.Group(); scene.add(nuees); for (const [x, y, z, s] of [[-8, 10, 3, 1.3], [7, 11, -6, 1.1]]) { const g = new THREE.Group(); for (const [a, b, r] of [[0, 0, 1], [1, -.15, .75], [-1, -.15, .75]]) ball(r, matNuage, g, [a, b, 0], false).castShadow = false; g.position.set(x, y, z); g.scale.set(s, s * .75, s); nuees.add(g); } nuees.visible = false;
 
   // ---- view: drag to turn
-  let angle = Math.PI / 4, vise = angle, zoom = 1, large = 11.7, rapport = 1;
-  function taille() { const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); tmat.resolution.set(w, h); large = Math.max(11.7, 11.9 * h / w); rapport = w / h; const v = (mode ? 4.6 : large) * zoom, a = rapport; cam.left = -v * a; cam.right = v * a; cam.top = v; cam.bottom = -v; cam.updateProjectionMatrix(); draw(); }
-  const mire = new THREE.Vector3(0, 1.15, 0), vers = new THREE.Vector3(); let vue = 0;
-  function camera(d = 1) { const e = .56; if (mode) vers.set(fee.position.x, fee.position.y + 1.7, fee.position.z); else vers.set(0, 1.15, 0); mire.lerp(vers, 1 - Math.exp(-4 * d)); cam.position.set(mire.x + Math.sin(angle) * Math.cos(e) * 40, mire.y + Math.sin(e) * 40, mire.z + Math.cos(angle) * Math.cos(e) * 40); cam.lookAt(mire); cam.updateMatrixWorld(); }
+  // on a phone the room fills the screen, seen from a little higher; gros and dec are how far she has zoomed in and moved
+  let angle = Math.PI / 4, vise = angle, large = 11.7, rapport = 1, poche = false, gros = 1; const dec = { x: 0, y: 0 };
+  const haut = () => (mode ? (poche ? Math.max(4.6, 4.4 / rapport) : 4.6) : large) / gros;
+  function taille() { const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); tmat.resolution.set(w, h); rapport = w / h; large = poche ? Math.max(11.2, 10.5 / rapport) : Math.max(11.7, 11.9 / rapport); const v = haut(), a = rapport; cam.left = -v * a; cam.right = v * a; cam.top = v; cam.bottom = -v; cam.updateProjectionMatrix(); borne(); draw(); }
+  function borne() { if (gros < 1.02) { dec.x = dec.y = 0; } const v = haut(), X = Math.max(0, 11.5 - v * rapport * .7), Y = Math.max(0, 11 - v * .7); dec.x = Math.max(-X, Math.min(X, dec.x)); dec.y = Math.max(-Y, Math.min(Y, dec.y)); }
+  function grossit(g, px = 0, py = 0) { const h = renderer.domElement.clientHeight || 1, a = haut(); gros = Math.max(1, Math.min(4.5, g)); const k = (a - haut()) * 2 / h; dec.x += px * k; dec.y -= py * k; borne(); el.dispatchEvent(new CustomEvent('zoom', { detail: gros > 1.25 })); reveille(); }
+  const doigts = new Map(), mire = new THREE.Vector3(0, 1.15, 0), vers = new THREE.Vector3(); let vue = 0;
+  function camera(d = 1) { const e = poche ? .7 : .56; if (mode) vers.set(fee.position.x, fee.position.y + 1.7, fee.position.z); else vers.set(0, poche ? .4 : 1.15, 0); vers.x += Math.cos(angle) * dec.x - Math.sin(angle) * Math.sin(e) * dec.y; vers.y += Math.cos(e) * dec.y; vers.z -= Math.sin(angle) * dec.x + Math.cos(angle) * Math.sin(e) * dec.y; mire.lerp(vers, 1 - Math.exp(-(doigts.size ? 22 : 5) * d)); cam.position.set(mire.x + Math.sin(angle) * Math.cos(e) * 40, mire.y + Math.sin(e) * 40, mire.z + Math.cos(angle) * Math.cos(e) * 40); cam.lookAt(mire); cam.updateMatrixWorld(); }
   const ray = new THREE.Raycaster(), pt2 = new THREE.Vector2(); let bas0 = null, bouge = 0, survol = null;
-  function vise2(e) { const r = renderer.domElement.getBoundingClientRect(); pt2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(pt2, cam); const hit = ray.intersectObjects(things, true).find(h => h.object.type === 'Mesh'); let o = hit?.object; while (o && !o.userData.name) o = o.parent; return o || null; }
-  renderer.domElement.addEventListener('pointerdown', e => { bas0 = { x: e.clientX, a: vise }; bouge = 0; renderer.domElement.setPointerCapture(e.pointerId); });
-  renderer.domElement.addEventListener('pointermove', e => {
-    if (bas0) { const d = e.clientX - bas0.x; bouge = Math.max(bouge, Math.abs(d)); vise = Math.max(.25, Math.min(1.32, bas0.a - d * .006)); reveille(); }
-    else { const o = vise2(e); if (o !== survol) { survol = o; el.style.cursor = o ? 'pointer' : ''; if (o && !calme.matches) { o.userData.hop = .6; reveille(); } } }
+  function touche(x, y) { const r = renderer.domElement.getBoundingClientRect(); pt2.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1); ray.setFromCamera(pt2, cam); const hit = ray.intersectObjects(things, true).find(h => h.object.type === 'Mesh'); let o = hit?.object; while (o && !o.userData.name) o = o.parent; return o || null; }
+  function vise2(e) { let o = touche(e.clientX, e.clientY); if (o || e.pointerType !== 'touch') return o; for (const r of [9, 17]) for (let i = 0; i < 6; i++) if ((o = touche(e.clientX + Math.cos(i * 1.047) * r, e.clientY + Math.sin(i * 1.047) * r))) return o; return null; } // fingers are wide
+  function clique(o) { const n = o.userData.name; o.userData.hop = 1; va(n); if (n === 'cochon') pig.userData.bouge(); pick(n); }
+  const toileC = renderer.domElement; let pince = null, tape = 0, multi = false;
+  const ecart = () => { const [a, b] = [...doigts.values()], r = toileC.getBoundingClientRect(); return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, a: Math.atan2(b.y - a.y, b.x - a.x), x: (a.x + b.x) / 2 - r.left - r.width / 2, y: (a.y + b.y) / 2 - r.top - r.height / 2 }; };
+  const glisse = (dx, dy) => { const k = haut() * 2 / (toileC.clientHeight || 1); dec.x -= dx * k; dec.y += dy * k; borne(); };
+  toileC.addEventListener('pointerdown', e => { doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); toileC.setPointerCapture(e.pointerId); if (doigts.size === 1) { bas0 = { x: e.clientX, y: e.clientY, a: vise }; bouge = 0; multi = false; } else if (doigts.size === 2) { multi = true; pince = ecart(); } });
+  toileC.addEventListener('pointermove', e => {
+    const p = doigts.get(e.pointerId);
+    if (!p) { if (e.pointerType === 'touch') return; const o = vise2(e); if (o !== survol) { survol = o; el.style.cursor = o ? 'pointer' : ''; if (o && !calme.matches) { o.userData.hop = .6; reveille(); } } return; }
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; if (bas0) bouge = Math.max(bouge, Math.hypot(e.clientX - bas0.x, e.clientY - bas0.y));
+    if (doigts.size === 2 && pince) { const n = ecart(); glisse(n.x - pince.x, n.y - pince.y); grossit(gros * n.d / pince.d, n.x, n.y); let t = n.a - pince.a; if (t > Math.PI) t -= 2 * Math.PI; if (t < -Math.PI) t += 2 * Math.PI; vise = Math.max(.25, Math.min(1.32, vise - t)); pince = n; }
+    else if (doigts.size === 1 && !multi) { if (gros > 1.15) glisse(dx, dy); else vise = Math.max(.25, Math.min(1.32, bas0.a - (e.clientX - bas0.x) * .006)); }
+    reveille();
   });
-  renderer.domElement.addEventListener('pointerup', e => { if (bas0 && bouge < 6) { const o = vise2(e); if (o) { const n = o.userData.name; o.userData.hop = 1; va(n); if (n === 'cochon') pig.userData.bouge(); pick(n); } } bas0 = null; });
-  renderer.domElement.addEventListener('pointercancel', () => bas0 = null);
+  const leve = e => { doigts.delete(e.pointerId); if (doigts.size < 2) pince = null; if (!doigts.size) bas0 = null; };
+  toileC.addEventListener('pointerup', e => {
+    if (bas0 && doigts.size === 1 && !multi && bouge < (e.pointerType === 'touch' ? 11 : 6)) { const o = vise2(e); if (o) { tape = 0; clique(o); } else if (performance.now() - tape < 340) { tape = 0; const r = toileC.getBoundingClientRect(); grossit(gros > 1.25 ? 1 : 2.3, e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); } else tape = performance.now(); }
+    leve(e);
+  });
+  toileC.addEventListener('pointercancel', leve);
+  toileC.addEventListener('wheel', e => { if (!e.ctrlKey && !poche) return; e.preventDefault(); const r = toileC.getBoundingClientRect(); grossit(gros * Math.exp(-e.deltaY * .006), e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); }, { passive: false });
+  // name tags: they say what each thing is for, and are real buttons
+  const noms = document.createElement('div'); noms.id = 'noms'; noms.hidden = true; el.append(noms);
+  const NOMS = [['liens', '惦记的人', -6, 4.9, -6], ['horloge', '计时', -6.6, 6.0, -1.5], ['saison', '当季', -4.75, 2.0, .7], ['sommeil', '睡眠', -5.05, 1.7, 4.3], ['ami', '他', -2.5, 4.1, -2.75], ['canele', '我们俩', -.9, 2.5, 1.2], ['livres', '书柜', -1.2, 1.2, -5.9], ['telephone', '家人', -.2, 2.75, -6.3], ['fenetre', '天气', 4.1, 4.6, -6.8], ['calendrier', '日历', 6.43, 5.1, -6.8], ['journal', '日记', 4.4, 2.0, -4.2], ['radio', '每日法语', 2.5, 2.1, -1.35], ['corps', '运动', 4.6, .9, .9], ['coquille', '灵感', 1.5, 3.0, 5.5], ['cochon', '小金库', 5.5, 2.4, 5.5], ['valise', '搬记录', -5.75, 1.5, 6.6], ['humeur', '心情', 6.2, -3.1, 6.2]].map(([n, l, x, y, z]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = () => clique(things.find(t => t.userData.name === n)); noms.append(b); return { b, p: new THREE.Vector3(x, y, z), w: 0 }; });
+  function etiquette() { const W = toileC.clientWidth, H = toileC.clientHeight, L = NOMS.map(o => { o.w ||= o.b.offsetWidth; tv3.copy(o.p).project(cam); return { o, x: (tv3.x + 1) / 2 * W, y: (1 - tv3.y) / 2 * H }; }).sort((a, b) => a.y - b.y); L.forEach((a, i) => { const dehors = a.x < -14 || a.x > W + 14 || a.y < (poche && W < 520 ? 92 : 0) || a.y > H; a.o.b.style.visibility = dehors ? 'hidden' : ''; if (dehors) { a.y = -999; return; } a.x = Math.max(a.o.w / 2 + 4, Math.min(W - a.o.w / 2 - 4, a.x)); for (let k = 0; k < i; k++) { const b = L[k]; if (Math.abs(a.x - b.x) < (a.o.w + b.o.w) / 2 + 3 && Math.abs(a.y - b.y) < 27) a.y = b.y + 27; } a.o.b.style.transform = `translate(calc(${a.x.toFixed(1)}px - 50%),calc(${a.y.toFixed(1)}px - 50%))`; }); }
 
   // ---- loop; it pauses when the house is off screen
   let actif = true, visible = true, avant = performance.now(), nuit = false, demande = 0, sombreK = 0, eclatQ = 1, fini = false;
   function tend(a, b, k, d) { return a + (b - a) * (1 - Math.exp(-k * d)); }
   function pas(t) {
     demande = 0; const d = Math.max(0, Math.min(.05, (t - avant) / 1000)); avant = t; const s = t / 1000, m = calme.matches ? 0 : 1;
-    angle = tend(angle, vise + (m && !bas0 ? Math.sin(s * .35) * .035 : 0), 7, d); camera(d); { const z = tend(cam.top, (mode ? 4.6 : large) * zoom, 5, d); if (Math.abs(z - cam.top) > .001) { cam.top = z; cam.bottom = -z; cam.left = -z * rapport; cam.right = z * rapport; cam.updateProjectionMatrix(); } }
+    angle = tend(angle, vise + (m && !bas0 && gros < 1.3 ? Math.sin(s * .35) * .035 : 0), 7, d); camera(d); { const z = tend(cam.top, haut(), doigts.size > 1 ? 40 : 6, d); if (Math.abs(z - cam.top) > .001) { cam.top = z; cam.bottom = -z; cam.left = -z * rapport; cam.right = z * rapport; cam.updateProjectionMatrix(); } }
     vit(d, m); suit2(d); if (lit2 && lit2 < 3 && enScene !== 'ensemble') rentre(); { const k = lit2 === 2 && enScene === 'ensemble' && !etapes.length ? 1 : 0; couette = tend(couette, k, 3, d); drap.scale.y = (1 + (veilleuse.userData.h || 0) / 40) * (1 - couette) + 1.95 * couette; oreiller.scale.x = 1 + .32 * couette; } lui.userData.pas(d, m, lit2 === 2 ? 1.6 : .3); pig.userData.pas(d, m); pig.scale.setScalar(tend(pig.scale.x, grosseur, 4, d)); frisson = tend(frisson, 0, 1.3, d); tisse(m ? s : 0); halo.intensity = tend(halo.intensity, auTravail ? (7 + 9 * sombreK) * eclatQ : 0, 4, d);
     for (const g of things) { const u = g.userData; if (u.hop > .01) { u.hop = tend(u.hop, 0, 3.4, d); g.position.y = u.y + Math.abs(Math.sin(u.hop * 9)) * u.hop * .55; } else g.position.y = u.y; }
     root.position.y = nuage.userData.sway = Math.sin(s * .8) * .12 * m;
@@ -328,6 +354,7 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
     for (const o of rayons.children) if (o.userData.z > .002) { o.userData.z = tend(o.userData.z, 0, 2.6, d); o.position.z = .1 + o.userData.z; } 
     if (sonnerie > .01) { sonnerie = tend(sonnerie, 0, .8, d); combine.position.y = .3 + Math.abs(Math.sin(s * 26)) * .07 * sonnerie; combine.rotation.x = Math.sin(s * 40) * .12 * sonnerie; }
     if (parleFin) { if (t > parleFin) { parleFin = 0; bulle.style.opacity = 0; } else { lui.userData.tete.getWorldPosition(tv3); tv3.y += lit2 === 2 ? .9 : 1.55; tv3.project(cam); const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight, l = bulle.offsetWidth / 2 + 8, x = (tv3.x + 1) / 2 * w, X = Math.max(l, Math.min(w - l, x)); bulle.style.transform = `translate(calc(${X.toFixed(1)}px - 50%),calc(${Math.max(bulle.offsetHeight + 14, (1 - tv3.y) / 2 * h).toFixed(1)}px - 100%))`; bulle.style.setProperty('--q', (x - X).toFixed(1) + 'px'); } }
+    OB.bat(m ? s : 0, minuterie); if (!noms.hidden) etiquette();
     renderer.render(scene, cam);
     if (actif && visible && (m || t < finCalme || parleFin || etapes.length)) boucle();
   }
@@ -342,10 +369,11 @@ cyl(.62, .7, .14, C.bois, coq, [0, .1, 0]); cyl(.2, .34, .5, C.bois, coq, [0, .4
 
   return {
     va,
-    fin() { fini = true; cancelAnimationFrame(demande); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); bulle.remove(); },
+    fin() { fini = true; cancelAnimationFrame(demande); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); bulle.remove(); noms.remove(); },
+    heure(h, n, court) { OB.heure(h, n); if (minuterie !== court) { minuterie = court; reveille(); } }, jour(...a) { OB.jour(...a); reveille(); }, poche(oui) { if (oui === poche) return; poche = oui; dec.x = dec.y = 0; const w = el.clientWidth, h = el.clientHeight; gros = oui ? (w < h ? 2 : 1.5) : 1; taille(); el.dispatchEvent(new CustomEvent('zoom', { detail: gros > 1.25 })); }, zoom() { grossit(gros > 1.25 ? 1 : 2.2); }, noms(oui) { noms.hidden = !oui; reveille(); },
     ensemble() { va('ensemble'); rejoint(); reveille(); }, sonne() { va('telephone'); sonnerie = 1; reveille(); },
     ami(t) { bulle.textContent = t; bulle.style.opacity = 1; parleFin = performance.now() + 4500 + t.length * 65; reveille(); }, livres(L) { range(L); reveille(); }, mois(n) { garnit(n); reveille(); },
-    suivre(oui) { mode = oui ? 1 : 0; reveille(); },
+    suivre(oui) { mode = oui ? 1 : 0; gros = 1; dec.x = dec.y = 0; el.dispatchEvent(new CustomEvent('zoom', { detail: false })); reveille(); },
     ou() { return [fee.position.x, fee.position.z]; }, place(p) { if (p) fee.position.set(p[0], SOL, p[1]); },
     humeur(m) { dessineVisage(m); reveille(); },
     travail(oui) { if (oui === auTravail) return; auTravail = oui; if (oui) va('travail'); else va('danse', () => { reste = 4; }); cloche.material.emissiveIntensity = oui || nuit ? .9 : .05; reveille(); },

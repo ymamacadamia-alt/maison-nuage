@@ -94,7 +94,7 @@ for (const [k, c] of ACT) { const b = make('button', 'p'); const i = make('i'); 
 $('fautre').onsubmit = e => { e.preventDefault(); const t = $('autreact').value.trim(); if (t) { commence(t); $('autreact').value = ''; } };
 function commence(k) { if (docs.run) return; if (!ACT.some(a => a[0] === k)) store.set('mien', k); note('run', { k, s: Date.now(), at: Date.now() }); rend(); dit(`她去书桌了，开始${k}`); }
 $('fini').onclick = () => { const r = docs.run; if (!r) return; const e = Date.now(); note('run', null); if (e - r.s >= 1000) note(neuf('t-'), { k: r.k, s: r.s, e, at: e }); rend(); hop('t-temps'); dit(e - r.s < 60000 ? '记下了，不到一分钟也算' : `${r.k} ${duree((e - r.s) / 60000)}，她跳起来庆祝了`); };
-function horloge() { const r = docs.run; $('choix').hidden = !!r; $('encours').hidden = !r; if (!r) return; const s = Math.max(0, Math.floor((Date.now() - r.s) / 1000)); $('quoi').textContent = r.k; if (document.activeElement !== $('depuis')) $('depuis').value = hm(r.s); $('chrono').textContent = [s / 3600, s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); if (s % 30 === 0) temps(); }
+function horloge() { const r = docs.run, m0 = mur(); maison?.heure(m0.hour, m0.minute, !!r); $('pastille').hidden = !r; $('choix').hidden = !!r; $('encours').hidden = !r; if (!r) return; const s = Math.max(0, Math.floor((Date.now() - r.s) / 1000)); $('quoi').textContent = r.k; $('pastille').textContent = `${r.k} ${Math.floor(s / 3600)}:${String(Math.floor(s / 60 % 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; if (document.activeElement !== $('depuis')) $('depuis').value = hm(r.s); $('chrono').textContent = [s / 3600, s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); if (s % 30 === 0) temps(); }
 setInterval(horloge, 1000);
 let nuits = []; // sleep read from the calendar: [start, end]
 function seances(d) { const a = instant(d), b = instant(plus(d, 1)); const L = liste('t-').map(([id, v]) => ({ id, ...v })); if (docs.run) L.push({ id: 'run', ...docs.run, e: Date.now() }); return L.filter(v => v.e > a && v.s < b).map(v => ({ ...v, a: Math.max(v.s, a), b: Math.min(v.e, b) })).sort((x, y) => x.a - y.a); }
@@ -255,17 +255,18 @@ function rend() {
   toile(); garde(); horloge(); temps(); const bi = bibliotheque(); coeurs();
   if (maison) { maison.livres(bi); maison.mois(mur().month); maison.humeur(d.mood); maison.cochon(so); maison.travail(!!docs.run); maison.sommeil(d.sleep || 0); maison.figues(nf); maison.perles(pe.length); maison.liens(liste('l-').length); maison.journal(!!d.line); }
 }
-function quand() { const h = mur().hour; $('date').textContent = `${h < 5 ? '夜深了' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : '晚上好'}，${dateDe(cle())} 星期${semaineDe(cle())}，纽约 ${hm(Date.now())}`; $('ajour').value ||= jour; $('ajour').max = jour; if (auto) cieux(); if (cle() !== jour) { jour = cle(); $('njour').value = $('tjour').value = $('njour').max = $('tjour').max = jour; rend(); } }
-setInterval(quand, 30000); quand(); phrase(); rend(); cieux();
+function quand() { const h = mur().hour; if (maison && affiche !== cle() + !!maison) { affiche = cle() + !!maison; const [, m, n] = cle().split('-').map(Number); maison.jour(m, n, lunaire(cle())); } $('date').textContent = `${h < 5 ? '夜深了' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : '晚上好'}，${dateDe(cle())} 星期${semaineDe(cle())}，纽约 ${hm(Date.now())}`; $('ajour').value ||= jour; $('ajour').max = jour; if (auto) cieux(); if (cle() !== jour) { jour = cle(); $('njour').value = $('tjour').value = $('njour').max = $('tjour').max = jour; rend(); } }
+let affiche = ''; setInterval(quand, 30000); quand(); phrase(); rend(); cieux();
 
 // ---- the house loads last, so that the widgets work even without 3D
-const VERS = { humeur: 't-humeur', cochon: 't-cochon', sommeil: 't-sommeil', corps: 't-corps', journal: 't-journal', coquille: 't-coq', liens: 't-liens', livres: 't-livres', telephone: 't-tel' };
-const MOTS = { humeur: '戳到云了。今天是什么云？', cochon: '哼哼。今天喂它几块钱？', fee: '你好呀', sommeil: '枕头还没醒', corps: '动一下，树上就结果', journal: '要她工作，就点下面选一件事', coquille: '贝壳在听', liens: '今天惦记谁？', telephone: '叮铃铃。今天想打给谁？', livres: '读完一本，写了笔记，就放进来', canele: '她偷吃了一口可露丽', nuit: '' };
+const VERS = { humeur: 't-humeur', cochon: 't-cochon', sommeil: 't-sommeil', corps: 't-corps', journal: 't-journal', coquille: 't-coq', liens: 't-liens', livres: 't-livres', telephone: 't-tel', horloge: 't-temps', radio: 't-phrase', canele: 't-nous', calendrier: 't-jour', fenetre: 't-ciel', valise: 't-valise' };
+const MOTS = { humeur: '戳到云了。今天是什么云？', cochon: '哼哼。今天喂它几块钱？', fee: '你好呀', sommeil: '枕头还没醒', corps: '动一下，树上就结果', journal: '要她工作，就点下面选一件事', coquille: '贝壳在听', liens: '今天惦记谁？', telephone: '叮铃铃。今天想打给谁？', livres: '读完一本，写了笔记，就放进来', horloge: '嘀嗒。现在开始做什么？', radio: '巴黎电台，今天的一句', canele: '给他留半个可露丽', calendrier: '翻翻日历', fenetre: '窗外要什么天气？', valise: '行李箱：把记录带到另一台设备', nuit: '' };
 // touching something in the house opens its notebook: the real widget moves into the dialog, and goes home afterwards
-const feuille = $('feuille'); let place = null;
-function ouvre(id) { if (feuille.open) feuille.close(); const e = $(id); place = document.createComment(id); e.before(place); feuille.append(e); feuille.setAttribute('aria-label', e.querySelector('h2').firstChild.textContent.trim()); feuille.showModal(); rend(); }
-function range() { if (!place) return; const e = feuille.querySelector('.t'); if (e) place.replaceWith(e); place = null; rend(); }
-feuille.addEventListener('close', range); $('ferme').onclick = () => feuille.close();
+const feuille = $('feuille'), DEDANS = { 't-temps': 'bureau', 't-ciel': 'ciel' }; let places = []; // the clock also takes in the start and stop buttons, the window the weather
+const porte = (e, ou) => { const c = document.createComment(e.id); e.before(c); places.push([c, e]); ou(e); };
+function ouvre(id) { range(); const e = $(id); porte(e, e => feuille.append(e)); if (DEDANS[id]) porte($(DEDANS[id]), x => e.querySelector('h2').after(x)); feuille.setAttribute('aria-label', e.querySelector('h2 small').textContent.trim()); if (!feuille.open) feuille.showModal(); feuille.scrollTop = 0; rend(); }
+function range() { if (!places.length) return; for (const [c, e] of places.reverse()) c.replaceWith(e); places = []; rend(); }
+feuille.addEventListener('close', () => { if (!feuille.open) range(); }); $('ferme').onclick = () => feuille.close();
 feuille.addEventListener('click', e => { if (e.target !== feuille) return; const r = feuille.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) feuille.close(); });
 
 // ---- take every record to another device: copy as text, paste it there
@@ -273,8 +274,18 @@ $('emporte').onclick = async () => { const t = JSON.stringify({ maison: 1, docs 
 $('apporte').onclick = () => { const v = $('valise'); if (v.hidden || !v.value.trim()) { v.hidden = false; v.value = ''; v.focus(); $('msgv').textContent = '把另一台设备复制的内容粘贴到这里，再点一次“搬进来”。'; return; } let d; try { d = JSON.parse(v.value); if (!d.maison || typeof d.docs !== 'object') throw 0; } catch { $('msgv').textContent = '这段内容认不出来，回去重新复制一次。'; return; } let n = 0; for (const [k, x] of Object.entries(d.docs)) if (/^[a-z]-/.test(k) && x && typeof x === 'object' && !((docs[k]?.at || 0) >= (x.at || 0) && docs[k])) { note(k, x); n++; } v.value = ''; v.hidden = true; rend(); $('msgv').textContent = `搬进来 ${n} 条，原有的都还在。`; };
 let construit = null;
 function batit() {
-  const ici = maison?.ou(); maison?.fin(); maison = construit?.($('maison'), { style: look, qui, pick(n) { if (n === 'nuit') { nuit = !nuit; auto = false; cieux(); dit(nuit ? '灯亮了，银河在窗外' : '天亮了'); return; } if (n === 'ami') { bavarde(); return; } if (n === 'saison') { dit(`${mur().month}月的四川：${MOIS[mur().month][3]}`); return; } dit(MOTS[n]); if (VERS[n]) ouvre(VERS[n]); } }) ?? null;
-  maison?.place(ici); maison?.suivre(suit); rend(); cieux();
+  const ici = maison?.ou(); maison?.fin(); affiche = ''; maison = construit?.($('maison'), { style: look, qui, pick(n) { if (n === 'nuit') { nuit = !nuit; auto = false; cieux(); dit(nuit ? '灯亮了，银河在窗外' : '天亮了'); return; } if (n === 'ami') { bavarde(); return; } if (n === 'fee' && document.body.classList.contains('poche')) { $('suivre').click(); dit(suit ? '跟着她走，再点她一下就看全屋' : '看全屋'); return; } if (n === 'calendrier' && !window.claude) { dit(`${dateDe(jour)} 星期${semaineDe(jour)}，农历${lunaire(jour)}`); return; } if (n === 'saison') { dit(`${mur().month}月的四川：${MOIS[mur().month][3]}`); return; } dit(MOTS[n]); if (VERS[n]) ouvre(VERS[n]); } }) ?? null;
+  maison?.place(ici); maison?.suivre(suit); poche(); rend(); cieux(); quand();
 }
+const DIX = ['初', '十', '廿', '三'], CH = '日一二三四五六七八九'; // the lunar date, as on a tear-off calendar
+function lunaire(k) { try { const p = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'long', day: 'numeric', timeZone: 'UTC' }).formatToParts(new Date(k + 'T12:00:00Z')), g = t => p.find(x => x.type === t)?.value || '', n = parseInt(g('day')); return g('month') + (n ? n === 10 ? '初十' : n === 20 ? '二十' : n === 30 ? '三十' : DIX[Math.floor(n / 10)] + CH[n % 10] : g('day')); } catch { return ''; } }
+// ---- on a phone there is only the room
+const petit = matchMedia('(max-width:760px),(max-height:520px) and (pointer:coarse)');
+function poche() { const p = petit.matches; document.body.classList.toggle('poche', p); maison?.poche(p); maison?.noms(etiquettes && p); $('etiq').setAttribute('aria-pressed', etiquettes); }
+let etiquettes = store.get('noms', true); petit.addEventListener('change', poche);
+$('etiq').onclick = () => { etiquettes = !etiquettes; store.set('noms', etiquettes); poche(); };
+$('loupe').onclick = () => maison?.zoom(); $('maison').addEventListener('zoom', e => { $('loupe').textContent = e.detail ? '看全屋' : '放大'; });
+$('pastille').onclick = () => { ouvre('t-temps'); };
+if (petit.matches) $('dit').textContent = '两指放大，单指挪动，点东西就能记';
 let suit = false; $('suivre').onclick = () => { suit = !suit; $('suivre').setAttribute('aria-pressed', suit); maison?.suivre(suit); };
 import('./house.js').then(m => { construit = m.createHouse; batit(); }).catch(e => { console.error(e); $('dit').textContent = '房子没能打开，旁边的小组件照样能用'; $('dit').style.opacity = 1; clearTimeout(taire); });

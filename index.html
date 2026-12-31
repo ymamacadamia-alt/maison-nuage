@@ -54,7 +54,7 @@ main{max-width:1640px;margin:auto;padding:18px;display:grid;gap:14px}
 <div id="maison" aria-label="漂在云上的 3D 小房子，可以拖动旋转">
 <p id="dit" aria-live="polite">拖一拖房子，点一点里面的东西</p>
 <div id="ciel" role="group" aria-label="窗外的天气"></div>
-<div id="bureau"><div id="choix"><span>让她去书桌</span><form id="fautre"><input type="text" id="autreact" maxlength="12" aria-label="别的事情" placeholder="别的事…"></form></div><div id="encours" hidden><b id="quoi"></b><span id="chrono" role="timer"></span><label>从 <input type="time" id="depuis" aria-label="开始时间，可以改"> 开始</label><button class="p" id="fini">结束</button></div></div><button id="suivre" aria-pressed="false">跟着她看</button>
+<div id="bureau"><div id="choix"><span>让她去书桌</span><form id="fautre"><input type="text" id="autreact" maxlength="12" aria-label="别的事情" placeholder="别的事…"></form></div><div id="encours" hidden><b id="quoi"></b><span id="chrono" role="timer"></span><label>从 <input type="time" id="depuis" aria-label="开始时间，可以改"> 开始</label><button class="p" id="fini">结束</button></div></div><button id="suivre" aria-pressed="false">跟着她看</button><button id="etiq" aria-pressed="true">名牌</button><button id="loupe">放大</button><button id="pastille" hidden></button>
 </div>
 <style>
 .humeur{grid-area:h}
@@ -172,7 +172,8 @@ input[type=number]{border:0;background:var(--champ);color:var(--brun);border-rad
 <section class="t lait j2" id="t-journal"><h2>le journal <small>今天一句话</small></h2><textarea id="ligne" maxlength="600" aria-label="今天的日记" placeholder="写一行就够"></textarea><div class="pied"><span id="garde"></span></div></section>
 <section class="t brun liens" id="t-liens"><h2>les liens <small>惦记的人</small></h2><svg id="toile" viewBox="0 0 300 150"></svg><form id="flien"><input type="text" id="lien" maxlength="14" aria-label="添加一个人" placeholder="写个名字"><button class="rond" aria-label="加到网上">+</button></form></section>
 </section>
-<details id="demenage"><summary>把记录搬到另一台设备</summary><div class="rang"><button class="p" id="emporte">复制全部记录</button><button class="p" id="apporte">搬进来</button></div><textarea id="valise" hidden aria-label="记录内容"></textarea><p id="msgv" role="status"></p></details>
+<section class="t rose cache" id="t-valise"><h2>la valise <small>把记录搬到另一台设备</small></h2><p class="vide">在旧设备上复制，到新设备上粘贴。已有的记录不会被覆盖。</p><div class="rang"><button class="p" id="emporte">复制全部记录</button><button class="p" id="apporte">搬进来</button></div><textarea id="valise" hidden aria-label="记录内容"></textarea><p id="msgv" role="status"></p></section>
+<section class="t jaune cache" id="t-ciel"><h2>le ciel <small>窗外的天气</small></h2></section>
 </main>
 <style>/* on its own the page has no Google Calendar */
 #t-jour,#health,#ithealth{display:none!important}main{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
@@ -185,10 +186,19 @@ input[type=number]{border:0;background:var(--champ);color:var(--brun);border-rad
 #feuille>.t{animation:none;box-shadow:none;min-height:0;padding:22px}#feuille h2{padding-right:52px}
 #ferme{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:4;width:44px;height:44px;border-radius:50%;background:#fff8;font-size:24px;line-height:1;color:var(--brun)}#ferme:hover{background:#fff}
 @media(max-width:640px){#feuille{margin:auto auto 0;width:100vw!important;max-width:100vw;border-radius:26px 26px 0 0}#feuille>.t{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
-#demenage{background:var(--lait);border-radius:var(--rond);padding:12px 18px}#demenage summary{cursor:pointer;font-weight:600;min-height:32px;line-height:32px}#demenage .p{background:var(--rose)}#demenage .rang{margin:8px 0}#msgv{margin:6px 0;font-size:15px}
+#msgv{margin:0;font-size:15px}.rose{background:var(--rose)}main>.cache{display:none}#loupe,#etiq,#pastille{display:none}#noms[hidden]{display:none}
+#feuille #bureau{position:static;grid-column:1/-1;justify-content:flex-start}#feuille #bureau>div{background:var(--champ);width:100%;border-radius:22px;padding:10px;justify-content:flex-start}#feuille #choix[hidden],#feuille #encours[hidden]{display:none}#feuille #ciel{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;transform:none;margin:0;width:auto;border-radius:26px}
+#noms{position:absolute;inset:0;pointer-events:none;overflow:hidden}#noms button{position:absolute;left:0;top:0;pointer-events:auto;background:#fffaf0e8;color:#4a332b;border-radius:99px;padding:3px 9px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;box-shadow:0 2px 6px #4a332b2e}#noms button::after{content:'';position:absolute;inset:-5px -3px}
+/* phone: nothing but the room */
+.poche{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}.poche main{padding:0;display:block}.poche main>:not(.haut),.poche .haut>:not(#maison,.hi){display:none!important}.poche .haut{display:block}
+.poche #maison{position:fixed;inset:0;height:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.poche #maison canvas{height:100%!important;border-radius:0}.poche #maison>#bureau,.poche #maison>#ciel,.poche #suivre{display:none}
+.poche .hi{position:fixed;z-index:2;left:12px;top:calc(10px + env(safe-area-inset-top));padding:9px 16px 8px;pointer-events:none;background:#fdf7ecdb;border-radius:22px}.nuit.poche .hi,.nuit .poche .hi{background:#1d2b30c7}.poche .hi p{font-size:14px;margin-top:3px}.poche #titre{width:150px}
+.poche #dit{top:calc(88px + env(safe-area-inset-top));z-index:2;font-size:15px;width:max-content}
+.poche #loupe,.poche #etiq,.poche #pastille:not([hidden]){display:block;position:absolute;z-index:2;min-height:44px;padding:0 17px;border-radius:99px;background:var(--lait);color:var(--brun);font-weight:600;box-shadow:0 4px 14px #4a332b26}.poche #loupe{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}.poche #etiq{left:16px;bottom:calc(16px + env(safe-area-inset-bottom))}.poche #etiq[aria-pressed=true]{background:var(--jaune)}.poche #pastille:not([hidden]){left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));background:var(--corail);font-variant-numeric:tabular-nums}
+@media(max-height:520px){.poche #dit{top:12px}.poche .hi{left:calc(18px + env(safe-area-inset-left))}}
 </style>
 <script type="importmap">{"imports":{"three":"./three/build/three.module.min.js","three/addons/":"./three/examples/jsm/"}}</script>
 <script type="module" src="app.js"></script>
-<script>navigator.storage?.persist?.().catch(() => {}); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+<script>navigator.storage?.persist?.().catch(() => {}); if ('serviceWorker' in navigator) { const deja = navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js'); navigator.serviceWorker.addEventListener('controllerchange', () => { if (deja && !document.querySelector('dialog[open]')) location.reload(); }); }</script>
 </body>
 </html>
