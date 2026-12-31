@@ -1,5 +1,15 @@
 // The page is written in Chinese; this turns it into English or French as it appears. {} stands for a changing part.
 const MOTS = `
+你是房子里的谁？|Who are you in the house?|Qui es-tu dans la maison ?
+藕节头的她|Her, with the braids|Elle, avec les tresses
+弹吉他的他|Him, with the guitar|Lui, avec la guitare
+她|Her|Elle
+让他去书桌|Send him to the desk|Au bureau pour
+跟着他看|Follow him|Le suivre
+要他工作，就点下面选一件事|Today's page|La page du jour
+跟着他走，再点他一下就看全屋|Following him. Touch him again for the whole house|On le suit. Touche-le encore pour voir toute la maison
+他去书桌了，开始{}|He's at the desk: {}|Il est au bureau : {}
+{} {}，他跳起来庆祝了|{} {}. He jumped for joy|{} {}. Il saute de joie
 冥想|Meditation|Méditation
 分钟|minutes|minutes
 海浪声|Sound of waves|Bruit des vagues
