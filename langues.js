@@ -1,5 +1,27 @@
 // The page is written in Chinese; this turns it into English or French as it appears. {} stands for a changing part.
 const MOTS = `
+人脉|Network|Réseau
+人脉记录|My network|Mon réseau
+最近见了谁？聊了什么？|Who did you meet? What did you talk about?|Qui as-tu rencontré ? De quoi avez-vous parlé ?
+写一段记录|Write an entry|Écrire une note
+见了谁，在哪儿，聊了什么，下一步想做什么。写多长都行。|Who you met, where, what you talked about, what comes next. As long as you like.|Qui, où, de quoi vous avez parlé, et la suite. Aussi long que tu veux.
+和谁（会挂在网上，可以不写）|With whom (hangs on the web, optional)|Avec qui (s'accroche à la toile, facultatif)
+和谁，可以不写|With whom, optional|Avec qui, facultatif
+和谁|With whom|Avec qui
+哪一天|Which day|Quel jour
+记下来|Keep it|Garder
+前面写的，{} 段|Earlier entries: {}|Notes précédentes : {}
+在记录里找|Search the entries|Chercher dans les notes
+找一个人、一句话|Find a person, a sentence|Chercher une personne, une phrase
+没有找到|Nothing found|Rien trouvé
+记在网上了|It's on the web now|C'est sur la toile
+这一段记录|This entry|Cette note
+存好|Save|Enregistrer
+不改了|Cancel|Annuler
+改|Edit|Modifier
+补一段|Add a text|Ajouter un texte
+删|Delete|Supprimer
+真的删掉？|Really delete?|Vraiment supprimer ?
 你是房子里的谁？|Who are you in the house?|Qui es-tu dans la maison ?
 藕节头的她|Her, with the braids|Elle, avec les tresses
 弹吉他的他|Him, with the guitar|Lui, avec la guitare
